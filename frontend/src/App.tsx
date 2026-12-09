@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { brands } from "@/data/brands";
 import { services } from "@/data/services";
+import Preloader from "@/components/Preloader";
 import BrandCasePage from "@/pages/BrandCasePage";
 import BrandingPage from "@/pages/BrandingPage";
 import HomePage from "@/pages/HomePage";
@@ -13,7 +14,7 @@ function normalizePath(pathname: string): string {
 
 function resolveTitle(path: string): string {
   if (path === "") return "Succeedo — Digital Growth, SEO, Ads, Branding & Video";
-  if (path === "branding") return "Branding & Portfolio — Succeedo";
+  if (path === "branding") return "Branding Agency — Succeedo";
   if (path.startsWith("branding-")) {
     const slug = path.slice("branding-".length);
     const brand = brands.find((b) => b.slug === slug);
@@ -25,6 +26,8 @@ function resolveTitle(path: string): string {
 
 export default function App() {
   const [path, setPath] = useState(() => normalizePath(window.location.pathname));
+  const [showPreloader, setShowPreloader] = useState(() => normalizePath(window.location.pathname) === "");
+  const finishPreloader = useCallback(() => setShowPreloader(false), []);
 
   useEffect(() => {
     const onPopState = () => setPath(normalizePath(window.location.pathname));
@@ -107,15 +110,24 @@ export default function App() {
     return () => observer.disconnect();
   }, [path]);
 
-  if (path === "") return <HomePage />;
-  if (path === "branding") return <BrandingPage />;
-
-  if (path.startsWith("branding-")) {
+  let view: React.ReactNode;
+  if (path === "") {
+    view = <HomePage />;
+  } else if (path === "branding") {
+    view = <BrandingPage />;
+  } else if (path.startsWith("branding-")) {
     const slug = path.slice("branding-".length);
     const brand = brands.find((b) => b.slug === slug);
-    return brand ? <BrandCasePage brand={brand} /> : <NotFoundPage />;
+    view = brand ? <BrandCasePage brand={brand} /> : <NotFoundPage />;
+  } else {
+    const service = services.find((s) => s.path === path);
+    view = service ? <ServicePage service={service} /> : <NotFoundPage />;
   }
 
-  const service = services.find((s) => s.path === path);
-  return service ? <ServicePage service={service} /> : <NotFoundPage />;
+  return (
+    <>
+      {showPreloader && <Preloader onDone={finishPreloader} />}
+      {view}
+    </>
+  );
 }

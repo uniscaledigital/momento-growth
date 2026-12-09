@@ -4,7 +4,7 @@ import Arrow from "@/components/Arrow";
 import Button from "@/components/Button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import ReactionPicker from "@/components/ReactionPicker";
+import WhatsAppFab from "@/components/WhatsAppFab";
 
 const PROCESS_STEPS = [
   ["Audit", "Your market, competitors and current numbers."],
@@ -16,7 +16,7 @@ const PROCESS_STEPS = [
 export default function ServicePage({ service }: { service: Service }) {
   return (
     <>
-      <Header />
+      <Header ctaLabel="Book a strategy call" />
       <main id="main-content">
         <section className="inner-hero">
           <img src={service.hero} alt="" decoding="async" />
@@ -74,7 +74,7 @@ export default function ServicePage({ service }: { service: Service }) {
         </section>
       </main>
       <Footer />
-      <ReactionPicker />
+      <WhatsAppFab />
     </>
   );
 }

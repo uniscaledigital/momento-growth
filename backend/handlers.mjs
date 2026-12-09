@@ -128,14 +128,17 @@ export async function handleContact(req, res) {
   const phone = typeof data.phone === "string" ? data.phone.trim() : "";
   const message = typeof data.message === "string" ? data.message.trim() : "";
 
-  if (!name || name.length > 100) {
-    return sendJson(res, 400, { ok: false, error: "Please enter your name (1–100 characters)." });
+  if (name.length > 100) {
+    return sendJson(res, 400, { ok: false, error: "Name must be 100 characters or fewer." });
   }
-  if (!email || email.length > 160 || !EMAIL_RE.test(email)) {
+  if (email && (email.length > 160 || !EMAIL_RE.test(email))) {
     return sendJson(res, 400, { ok: false, error: "Please enter a valid email address." });
   }
-  if (phone.length > 30) {
-    return sendJson(res, 400, { ok: false, error: "Phone number must be 30 characters or fewer." });
+  if (phone && (phone.length < 7 || phone.length > 30)) {
+    return sendJson(res, 400, { ok: false, error: "Please enter a valid phone or WhatsApp number." });
+  }
+  if (!phone && !email) {
+    return sendJson(res, 400, { ok: false, error: "Please enter a phone/WhatsApp number or email address." });
   }
   if (message.length > 2000) {
     return sendJson(res, 400, { ok: false, error: "Message must be 2000 characters or fewer." });

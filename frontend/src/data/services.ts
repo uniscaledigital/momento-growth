@@ -1,6 +1,10 @@
 export type Service = {
   path: string;
   name: string;
+  menuSubtitle: string;
+  previewKicker: string;
+  previewStat: string;
+  previewText: string;
   kicker: string;
   title: string;
   lead: string;
@@ -17,6 +21,10 @@ export const services: Service[] = [
   {
     path: "performancemarketing",
     name: "Performance marketing",
+    menuSubtitle: "Google Ads & Meta Ads that pay back",
+    previewKicker: "GOOGLE ADS · BOSCH",
+    previewStat: "4.5x",
+    previewText: "Return on ad spend for a Bosch showroom",
     kicker: "Google Ads & Meta Ads agency",
     title: "Ads that pay for themselves.",
     lead: "Search, YouTube, Facebook and Instagram ads, tuned every week against cost per lead and revenue. Every rupee is tracked.",
@@ -36,6 +44,10 @@ export const services: Service[] = [
   {
     path: "seo",
     name: "SEO & local SEO",
+    menuSubtitle: "Top rankings on Google & Maps",
+    previewKicker: "LOCAL SEO · CLINICS",
+    previewStat: "#1",
+    previewText: "Map pack rankings across Vijayawada & Vizag",
     kicker: "SEO services in Vijayawada & Visakhapatnam",
     title: "Page one. Then the top. Then the calls.",
     lead: "Google Business Profile, Maps rankings and local pages that bring calls, direction requests and walk-ins.",
@@ -55,6 +67,10 @@ export const services: Service[] = [
   {
     path: "websitedesign",
     name: "Website design",
+    menuSubtitle: "Fast sites that bring enquiries",
+    previewKicker: "WEB DESIGN · CONVERSION",
+    previewStat: "3.2x",
+    previewText: "More enquiry calls after site relaunch",
     kicker: "Website design & development",
     title: "Websites built to bring enquiries.",
     lead: "Fast, mobile-first websites and landing pages that turn visits into calls, forms and WhatsApp chats.",
@@ -74,6 +90,10 @@ export const services: Service[] = [
   {
     path: "branding",
     name: "Branding",
+    menuSubtitle: "Logo, colours and voice in one system",
+    previewKicker: "BRANDING · LAUNCHES",
+    previewStat: "14+",
+    previewText: "Restaurants, cafés and clinics ready on day one",
     kicker: "Branding agency in Vijayawada & Visakhapatnam",
     title: "Be remembered, not compared.",
     lead: "Positioning, logo, colours and voice in one system your team can use.",
@@ -93,6 +113,10 @@ export const services: Service[] = [
   {
     path: "videoproduction",
     name: "Video production",
+    menuSubtitle: "Ad films, Reels and doctor videos",
+    previewKicker: "VIDEO · PRODUCTION",
+    previewStat: "100%",
+    previewText: "Scripted, shot and edited by our in-house crew",
     kicker: "Video production company",
     title: "Videos that sell while you sleep.",
     lead: "Brand films, ad films, Reels, YouTube and doctor videos, scripted, shot and edited in-house.",
@@ -112,6 +136,10 @@ export const services: Service[] = [
   {
     path: "contentmarketing",
     name: "Content creation",
+    menuSubtitle: "Reels, posts and shoots every month",
+    previewKicker: "CONTENT · SOCIAL",
+    previewStat: "30/mo",
+    previewText: "Planned shoots, Reels and carousels shipped monthly",
     kicker: "Content creation agency",
     title: "From scrolled past to can’t stop watching.",
     lead: "Reels, Shorts, YouTube and posts, planned, shot and edited by one team.",
