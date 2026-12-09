@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 export default function NotFoundPage() {
   return (
     <>
-      <Header />
+      <Header theme="light" />
       <main id="main-content" className="not-found">
         <span className="eyebrow dark-eye">404</span>
         <h1>Page not found.</h1>

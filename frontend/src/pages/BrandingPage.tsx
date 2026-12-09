@@ -6,30 +6,44 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFab from "@/components/WhatsAppFab";
 
+const HOW_WE_WORK_WORDS =
+  "From the sign outside to the menu in their hands. One brand, ready on day one.".split(" ");
+
 const DELIVERABLES = [
   {
-    num: "01",
-    title: "Logo & identity",
+    lead: "Logo",
+    tail: "& identity",
+    thumb: "/assets/brand/shot-raaga-s.webp",
     text: "The mark, colours and type, ready for every size.",
-    badge: "Cards, Letterheads, ID cards",
+    align: "right",
   },
   {
-    num: "02",
-    title: "Menus & packaging",
+    lead: "Menus",
+    tail: "& packaging",
+    thumb: "/assets/brand/shot-kashmir-drizzle-s.webp",
     text: "Menus, bags, boxes, cups and labels.",
-    badge: "Print-ready dielines",
+    align: "left",
   },
   {
-    num: "03",
-    title: "Signage & spaces",
+    lead: "Signage",
+    tail: "& spaces",
+    thumb: "/assets/brand/shot-gottipati-s.webp",
     text: "Shop boards, reception walls and wayfinding.",
-    badge: "Outdoor & interior specs",
+    align: "right",
   },
   {
-    num: "04",
-    title: "Social & guidelines",
+    lead: "Stationery",
+    tail: "& uniforms",
+    thumb: "/assets/brand/shot-kranti-s.webp",
+    text: "Cards, letterheads, ID cards, aprons and tees.",
+    align: "left",
+  },
+  {
+    lead: "Social",
+    tail: "& guidelines",
+    thumb: "/assets/brand/shot-dr-raos-s.webp",
     text: "Post templates and one guide your team can follow.",
-    badge: "Figma & Canva kits",
+    align: "center",
   },
 ] as const;
 
@@ -62,8 +76,10 @@ function clamp01(value: number): number {
 
 export default function BrandingPage() {
   const doorStageRef = useRef<HTMLDivElement>(null);
+  const wordsRef = useRef<HTMLElement>(null);
   const ribbonStageRef = useRef<HTMLDivElement>(null);
   const [doorProgress, setDoorProgress] = useState(0);
+  const [wordProgress, setWordProgress] = useState(0);
   const [ribbonProgress, setRibbonProgress] = useState(0.15);
   const [openFaq, setOpenFaq] = useState<number>(0);
 
@@ -71,6 +87,7 @@ export default function BrandingPage() {
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
       setDoorProgress(1);
+      setWordProgress(1);
       setRibbonProgress(1);
       return;
     }
@@ -84,6 +101,14 @@ export default function BrandingPage() {
         const rect = doorEl.getBoundingClientRect();
         const scrollable = Math.max(1, doorEl.offsetHeight - window.innerHeight);
         setDoorProgress(clamp01(-rect.top / scrollable));
+      }
+
+      const wordsEl = wordsRef.current;
+      if (wordsEl) {
+        const rect = wordsEl.getBoundingClientRect();
+        const start = window.innerHeight * 0.85;
+        const end = window.innerHeight * 0.25;
+        setWordProgress(clamp01((start - rect.top) / Math.max(1, start - end)));
       }
 
       const ribbonEl = ribbonStageRef.current;
@@ -120,12 +145,12 @@ export default function BrandingPage() {
   };
 
   const doorsOpen = doorProgress > 0.35;
-  const dashLength = 1400;
+  const dashLength = 2100;
   const dashOffset = Math.round(dashLength * (1 - ribbonProgress));
 
   return (
     <>
-      <Header ctaLabel="Book a strategy call" />
+      <Header ctaLabel="Book a strategy call" theme={doorProgress > 0.7 ? "light" : "dark"} />
       <main id="main-content" className="branding-page">
         <section className="door-stage" ref={doorStageRef}>
           <div className="door-sticky">
@@ -137,16 +162,20 @@ export default function BrandingPage() {
               }}
             >
               <div className="door-float-card door-float-card--tl">
-                <img src="/assets/brand/shot-kairo-s.webp" alt="Kairo branding" decoding="async" />
+                <img src="/assets/brand/shot-raaga-s.webp" alt="Raaga branding" decoding="async" />
               </div>
               <div className="door-float-card door-float-card--tr">
                 <img src="/assets/brand/shot-gottipati-s.webp" alt="Gottipati branding" decoding="async" />
               </div>
               <div className="door-float-card door-float-card--bl">
-                <img src="/assets/brand/shot-kashmir-drizzle-s.webp" alt="Kashmir Drizzle branding" decoding="async" />
+                <img
+                  src="/assets/brand/shot-kashmir-drizzle-s.webp"
+                  alt="Kashmir Drizzle branding"
+                  decoding="async"
+                />
               </div>
               <div className="door-float-card door-float-card--br">
-                <img src="/assets/brand/shot-raaga-s.webp" alt="Raaga branding" decoding="async" />
+                <img src="/assets/brand/shot-kairo-s.webp" alt="Kairo branding" decoding="async" />
               </div>
 
               <div className="door-reveal-center">
@@ -163,7 +192,6 @@ export default function BrandingPage() {
                   <Button href="#work">See the brands</Button>
                   <a className="button button--light" href="#contact">
                     Start yours
-                    <Arrow />
                   </a>
                 </div>
               </div>
@@ -216,27 +244,40 @@ export default function BrandingPage() {
           </div>
         </section>
 
-        <section className="portfolio" id="work">
-          <div className="portfolio-intro">
-            <span className="door-pill">Brand &amp; Visual</span>
-            <h2>
-              From the sign outside to the menu in their hands. One brand, ready on day one.
+        <section className="how-we-work" ref={wordsRef}>
+          <span className="how-kicker">HOW WE WORK</span>
+          <div className="how-words-wrap">
+            <span className="how-badge how-badge--left">English &amp; తెలుగు</span>
+            <h2 className="how-words" aria-label={HOW_WE_WORK_WORDS.join(" ")}>
+              {HOW_WE_WORK_WORDS.map((word, idx) => {
+                const threshold = idx / HOW_WE_WORK_WORDS.length;
+                const active = wordProgress >= threshold;
+                const mid = wordProgress >= threshold - 0.08 && !active;
+                return (
+                  <span
+                    key={`${word}-${idx}`}
+                    className={`how-word ${active ? "is-ink" : mid ? "is-olive" : ""}`}
+                  >
+                    {word}{" "}
+                  </span>
+                );
+              })}
             </h2>
-            <span className="door-pill">Print-ready files</span>
+            <span className="how-badge how-badge--right">Print-ready files</span>
           </div>
+        </section>
 
-          <div className="section-head">
-            <div>
-              <span className="eyebrow dark-eye">Portfolio</span>
-              <h2>Selected brands</h2>
-            </div>
+        <section className="portfolio" id="work">
+          <div className="portfolio-head">
+            <span className="how-kicker">PORTFOLIO</span>
+            <h2>Selected brands</h2>
           </div>
 
           <div className="brand-grid brand-grid--3">
             {brands.map((brand, i) => (
               <a
                 className="scroll-reveal"
-                style={{ "--delay": `${(i % 3) * 80}ms` } as CSSProperties}
+                style={{ "--delay": `${(i % 3) * 70}ms` } as CSSProperties}
                 href={`/branding-${brand.slug}`}
                 key={brand.slug}
               >
@@ -253,33 +294,38 @@ export default function BrandingPage() {
                 </div>
               </a>
             ))}
+
+            <a className="brand-next-card scroll-reveal" href="#contact">
+              <span className="next-kicker">NEXT UP</span>
+              <h3>
+                Your
+                <br />
+                <em>brand?</em>
+              </h3>
+              <p>Opening soon, or ready for a fresh look? Let’s build it.</p>
+              <Arrow />
+            </a>
           </div>
         </section>
 
         <section className="deliverables-ribbon" id="deliverables" ref={ribbonStageRef}>
           <div className="deliverables-head">
-            <span className="eyebrow">Deliverables</span>
-            <h2>Everything with your name on it.</h2>
+            <span className="how-kicker">WHAT WE MAKE</span>
+            <h2>Everything with your name on it</h2>
           </div>
 
           <div className="ribbon-stage">
             <svg
               className="ribbon-svg"
-              viewBox="0 0 800 960"
+              viewBox="0 0 1000 1250"
               fill="none"
               preserveAspectRatio="none"
               aria-hidden="true"
             >
               <path
-                d="M120 40 C 560 120, 620 260, 260 360 C 40 420, 120 580, 560 660 C 740 700, 620 860, 240 920"
-                stroke="rgba(184, 224, 78, 0.16)"
-                strokeWidth="12"
-                strokeLinecap="round"
-              />
-              <path
-                d="M120 40 C 560 120, 620 260, 260 360 C 40 420, 120 580, 560 660 C 740 700, 620 860, 240 920"
+                d="M980 40 C 640 80, 320 260, 260 440 C 200 600, 760 660, 740 840 C 720 1000, 220 980, 260 1120 C 300 1220, 560 1210, 520 1140"
                 stroke="#b8e04e"
-                strokeWidth="12"
+                strokeWidth="15"
                 strokeLinecap="round"
                 strokeDasharray={dashLength}
                 strokeDashoffset={dashOffset}
@@ -287,17 +333,16 @@ export default function BrandingPage() {
             </svg>
 
             <div className="ribbon-items">
-              {DELIVERABLES.map((item, idx) => (
-                <article
-                  key={item.num}
-                  className={`ribbon-item ${idx % 2 === 1 ? "ribbon-item--right" : ""}`}
-                >
-                  <span className="ribbon-badge">{item.badge}</span>
-                  <div>
-                    <b>{item.num}</b>
-                    <h3>{item.title}</h3>
-                    <p>{item.text}</p>
-                  </div>
+              {DELIVERABLES.map((item) => (
+                <article key={item.lead} className={`ribbon-item ribbon-item--${item.align}`}>
+                  <h3>
+                    <em>{item.lead}</em>
+                    <span className="ribbon-thumb">
+                      <img src={item.thumb} alt="" loading="lazy" decoding="async" />
+                    </span>
+                    <span>{item.tail}</span>
+                  </h3>
+                  <p className="ribbon-pill">{item.text}</p>
                 </article>
               ))}
             </div>
@@ -306,7 +351,7 @@ export default function BrandingPage() {
 
         <section className="faq-section" id="faq">
           <div className="faq-head">
-            <span className="eyebrow dark-eye">FAQ</span>
+            <span className="how-kicker">FAQ</span>
             <h2>Good questions</h2>
           </div>
 

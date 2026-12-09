@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { services } from "@/data/services";
 import Arrow from "./Arrow";
+import BrandLogo from "./BrandLogo";
 
 type SubmitState =
   | { status: "idle" }
@@ -125,7 +126,7 @@ export default function Footer() {
 
       <div className="footer-grid">
         <div>
-          <img src="/assets/client/logo-dark.png" alt="Succeedo" loading="lazy" decoding="async" />
+          <BrandLogo />
           <p>
             Succeedo Digital Marketing. SEO, ads, websites, branding, video and content from
             offices in Vijayawada and Visakhapatnam.
