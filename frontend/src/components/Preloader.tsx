@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
+import BrandLogo from "./BrandLogo";
 
 const GREETINGS = [
-  { text: "నమస్కారం", accent: true },
-  { text: "Bonjour", accent: true },
-  { text: "Hello", accent: true },
-  { text: "Succeedo.", accent: false },
+  { text: "Create.", accent: true },
+  { text: "Stand out.", accent: true },
+  { text: "Be remembered.", accent: true },
+  { text: "MOMENTO GROWTH", accent: false },
 ] as const;
 
 export default function Preloader({ onDone }: { onDone: () => void }) {
@@ -24,7 +25,7 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
       timers.push(window.setTimeout(() => setIndex(step), step * 480));
     });
 
-    const totalMs = GREETINGS.length * 480 + 220;
+    const totalMs = GREETINGS.length * 480 + 260;
     timers.push(window.setTimeout(() => setExiting(true), totalMs));
     timers.push(window.setTimeout(onDone, totalMs + 520));
 
@@ -34,16 +35,26 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
   }, [onDone]);
 
   const current = GREETINGS[index];
+  const isLogoStep = index === GREETINGS.length - 1;
 
   return (
     <div
       className={`preloader ${exiting ? "preloader--exit" : ""}`}
       role="status"
-      aria-label="Loading Succeedo"
+      aria-label="Loading Momento Growth"
     >
-      <div className={`preloader-word ${current.accent ? "is-accent" : "is-brand"}`} key={current.text}>
-        <span className="preloader-dot" aria-hidden="true" />
-        <span>{current.text}</span>
+      <div
+        className={`preloader-word ${current.accent ? "is-accent" : "is-brand preloader-word--logo"}`}
+        key={current.text}
+      >
+        {isLogoStep ? (
+          <BrandLogo variant="preloader" />
+        ) : (
+          <>
+            <span className="preloader-dot" aria-hidden="true" />
+            <span>{current.text}</span>
+          </>
+        )}
       </div>
     </div>
   );

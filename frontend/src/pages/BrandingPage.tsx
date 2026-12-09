@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { BRAND, EXCLUSIVITY_POLICY } from "@/data/brandConfig";
 import { brands } from "@/data/brands";
 import Arrow from "@/components/Arrow";
 import Button from "@/components/Button";
@@ -7,66 +8,68 @@ import Footer from "@/components/Footer";
 import WhatsAppFab from "@/components/WhatsAppFab";
 
 const HOW_WE_WORK_WORDS =
-  "From the sign outside to the menu in their hands. One brand, ready on day one.".split(" ");
+  "Visual identity, brand voice, customer experience, trust and reputation. Five pillars that turn attention into memory.".split(
+    " ",
+  );
 
 const DELIVERABLES = [
   {
-    lead: "Logo",
-    tail: "& identity",
+    lead: "01 Visual",
+    tail: "Identity",
     thumb: "/assets/brand/shot-raaga-s.webp",
-    text: "The mark, colours and type, ready for every size.",
+    text: "Logo architecture, colour systems and typography crafted for instant recall.",
     align: "right",
   },
   {
-    lead: "Menus",
-    tail: "& packaging",
+    lead: "02 Brand",
+    tail: "Voice",
     thumb: "/assets/brand/shot-kashmir-drizzle-s.webp",
-    text: "Menus, bags, boxes, cups and labels.",
+    text: "Social narratives, short-form scripts and copywriting that sound unmistakably like you.",
     align: "left",
   },
   {
-    lead: "Signage",
-    tail: "& spaces",
+    lead: "03 Customer",
+    tail: "Experience",
     thumb: "/assets/brand/shot-gottipati-s.webp",
-    text: "Shop boards, reception walls and wayfinding.",
+    text: "Websites, digital assets and touchpoints built to convert visitors into footfall and leads.",
     align: "right",
   },
   {
-    lead: "Stationery",
-    tail: "& uniforms",
+    lead: "04 Built on",
+    tail: "Trust",
     thumb: "/assets/brand/shot-kranti-s.webp",
-    text: "Cards, letterheads, ID cards, aprons and tees.",
+    text: "Commercial-grade production and single-client-per-sector loyalty across the Tri-Cities.",
     align: "left",
   },
   {
-    lead: "Social",
-    tail: "& guidelines",
+    lead: "05 Lasting",
+    tail: "Reputation",
     thumb: "/assets/brand/shot-dr-raos-s.webp",
-    text: "Post templates and one guide your team can follow.",
+    text: "Five pillars working together so customers remember you first, not your price.",
     align: "center",
   },
 ] as const;
 
 const FAQS = [
   {
-    q: "What does a branding project include?",
-    a: "Strategy, logo, colours, typography, voice and guidelines, plus the pieces your business actually uses: menus, packaging, signboards, stationery, uniforms and social templates. Book a call and we’ll send the catalogue.",
+    q: "How does MOMENTO GROWTH work differently from traditional agencies?",
+    a: "We follow a consultative and diagnostic approach rather than offering generic social media posting packages. Every engagement starts by analyzing your footprint, diagnosing bottlenecks, building an exclusive creative roadmap and setting custom pricing aligned with target ROI.",
   },
   {
-    q: "Can you build a brand before we open?",
-    a: "Yes — most of our hospitality and clinic launches start 6–10 weeks before opening day so signage, menus, packaging and digital presence are ready before your first customer walks in.",
+    q: "What does Client Per Sector — Category Exclusivity mean?",
+    a: "Within the Tri-Cities (Warangal, Hanamkonda and Kazipet), Momento Growth aims to partner with only one business per industry sector so our creative team gives dedicated strategic focus without managing competing brands.",
   },
   {
-    q: "Can you refresh my existing logo?",
-    a: "Yes. We can modernize an established mark while preserving brand recognition, then extend it into a cohesive colour, type and print system.",
+    q: "What are the five pillars of a strong brand?",
+    a: "Building unforgettable brands through Visual Identity, Brand Voice, Customer Experience, Trust and Reputation — united with commercial-grade video production and performance distribution.",
   },
   {
-    q: "Will you apply the brand to my website and social media?",
-    a: "Yes. Because our web, video and performance teams work under one roof, your new identity carries straight into your site, Reels templates and ad creatives.",
+    q: "Which services can be combined after the diagnostic audit?",
+    a: "Depending on your diagnostic findings, your roadmap can combine Cinematography & Video Production, Content Strategy & Copywriting, Social Media Management, Performance Ads, Local SEO & Search Visibility, and Brand Development & Digital Assets.",
   },
   {
-    q: "How much does branding cost?",
-    a: "Packages depend on deliverables (identity-only vs full launch with packaging and signage). Book a quick strategy call and we’ll share clear scope options.",
+    q: "How do we check category availability and book a consultation?",
+    a: "Reach us directly on WhatsApp or call +91 75691 02251, message @momento_growth on Instagram, or submit your number in the consultation form below.",
   },
 ] as const;
 
@@ -150,7 +153,7 @@ export default function BrandingPage() {
 
   return (
     <>
-      <Header ctaLabel="Book a strategy call" theme={doorProgress > 0.7 ? "light" : "dark"} />
+      <Header ctaLabel="Book a consultation" theme={doorProgress > 0.7 ? "light" : "dark"} />
       <main id="main-content" className="branding-page">
         <section className="door-stage" ref={doorStageRef}>
           <div className="door-sticky">
@@ -162,36 +165,33 @@ export default function BrandingPage() {
               }}
             >
               <div className="door-float-card door-float-card--tl">
-                <img src="/assets/brand/shot-raaga-s.webp" alt="Raaga branding" decoding="async" />
+                <img src="/assets/brand/shot-raaga-s.webp" alt="Hospitality sector showcase" decoding="async" />
               </div>
               <div className="door-float-card door-float-card--tr">
-                <img src="/assets/brand/shot-gottipati-s.webp" alt="Gottipati branding" decoding="async" />
+                <img src="/assets/brand/shot-gottipati-s.webp" alt="Healthcare sector showcase" decoding="async" />
               </div>
               <div className="door-float-card door-float-card--bl">
                 <img
                   src="/assets/brand/shot-kashmir-drizzle-s.webp"
-                  alt="Kashmir Drizzle branding"
+                  alt="Retail packaging showcase"
                   decoding="async"
                 />
               </div>
               <div className="door-float-card door-float-card--br">
-                <img src="/assets/brand/shot-kairo-s.webp" alt="Kairo branding" decoding="async" />
+                <img src="/assets/brand/shot-kairo-s.webp" alt="Lifestyle brand showcase" decoding="async" />
               </div>
 
               <div className="door-reveal-center">
                 <h2>
-                  Doors open.
+                  Unforgettable
                   <br />
-                  Brand ready.
+                  by design.
                 </h2>
-                <p>
-                  14 restaurants, cafés and clinics we branded before their first customer walked
-                  in.
-                </p>
+                <p>{BRAND.fivePillarsSummary}</p>
                 <div className="door-reveal-actions">
-                  <Button href="#work">See the brands</Button>
+                  <Button href="#work">Explore showcase</Button>
                   <a className="button button--light" href="#contact">
-                    Start yours
+                    Book consultation
                   </a>
                 </div>
               </div>
@@ -202,9 +202,9 @@ export default function BrandingPage() {
               style={{ transform: `translate3d(${-doorProgress * 102}%, 0, 0)` }}
               aria-hidden={doorProgress > 0.92}
             >
-              <span className="door-pill door-pill--top">Logos &amp; identity</span>
-              <h1>We build the brand</h1>
-              <span className="door-pill door-pill--bottom">Ready on day one</span>
+              <span className="door-pill door-pill--top">Category Exclusivity</span>
+              <h1>Compete on price,</h1>
+              <span className="door-pill door-pill--bottom">Tri-Cities • Telangana</span>
               <span className="door-handle" aria-hidden="true" />
             </div>
 
@@ -215,11 +215,11 @@ export default function BrandingPage() {
             >
               <span className="door-handle" aria-hidden="true" />
               <h2>
-                before the
+                or compete
                 <br />
-                <em>doors open</em>
+                <em>on memory.</em>
               </h2>
-              <span className="door-subtitle">Restaurants, cafés, clinics</span>
+              <span className="door-subtitle">{BRAND.regions}</span>
             </div>
 
             <button
@@ -229,7 +229,7 @@ export default function BrandingPage() {
               aria-label="Scroll to open doors"
             >
               <span className="door-sign-dot" aria-hidden="true" />
-              <span>{doorsOpen ? "NOW OPEN" : "OPENING SOON"}</span>
+              <span>{doorsOpen ? "BRAND REVEALED" : "SCROLL TO REVEAL"}</span>
             </button>
 
             <button
@@ -238,16 +238,18 @@ export default function BrandingPage() {
               style={{ opacity: Math.max(0, 1 - doorProgress * 2.5) }}
               onClick={openDoorsSmoothly}
             >
-              <span>Branding agency in Vijayawada &amp; Visakhapatnam</span>
+              <span>
+                {BRAND.name} • {BRAND.regionsShort}
+              </span>
               <small>SCROLL TO OPEN ↓</small>
             </button>
           </div>
         </section>
 
         <section className="how-we-work" ref={wordsRef}>
-          <span className="how-kicker">HOW WE WORK</span>
+          <span className="how-kicker">THE FIVE PILLARS</span>
           <div className="how-words-wrap">
-            <span className="how-badge how-badge--left">English &amp; తెలుగు</span>
+            <span className="how-badge how-badge--left">Diagnostic Approach</span>
             <h2 className="how-words" aria-label={HOW_WE_WORK_WORDS.join(" ")}>
               {HOW_WE_WORK_WORDS.map((word, idx) => {
                 const threshold = idx / HOW_WE_WORK_WORDS.length;
@@ -263,14 +265,14 @@ export default function BrandingPage() {
                 );
               })}
             </h2>
-            <span className="how-badge how-badge--right">Print-ready files</span>
+            <span className="how-badge how-badge--right">1 Client Per Sector</span>
           </div>
         </section>
 
         <section className="portfolio" id="work">
           <div className="portfolio-head">
-            <span className="how-kicker">PORTFOLIO</span>
-            <h2>Selected brands</h2>
+            <span className="eyebrow">SECTOR SHOWCASE TEMPLATES</span>
+            <h2>Built across six priority industries</h2>
           </div>
 
           <div className="brand-grid brand-grid--3">
@@ -282,8 +284,8 @@ export default function BrandingPage() {
                 key={brand.slug}
               >
                 <img
-                  src={`/assets/brand/shot-${brand.slug}-s.webp`}
-                  alt={`${brand.name} brand identity`}
+                  src={brand.thumb}
+                  alt={`${brand.name} preview`}
                   loading="lazy"
                   decoding="async"
                 />
@@ -296,13 +298,13 @@ export default function BrandingPage() {
             ))}
 
             <a className="brand-next-card scroll-reveal" href="#contact">
-              <span className="next-kicker">NEXT UP</span>
+              <span className="next-kicker">{EXCLUSIVITY_POLICY.kicker}</span>
               <h3>
                 Your
                 <br />
-                <em>brand?</em>
+                <em>sector?</em>
               </h3>
-              <p>Opening soon, or ready for a fresh look? Let’s build it.</p>
+              <p>{EXCLUSIVITY_POLICY.headline} Check availability in Warangal, Hanamkonda &amp; Kazipet.</p>
               <Arrow />
             </a>
           </div>
@@ -310,8 +312,8 @@ export default function BrandingPage() {
 
         <section className="deliverables-ribbon" id="deliverables" ref={ribbonStageRef}>
           <div className="deliverables-head">
-            <span className="how-kicker">WHAT WE MAKE</span>
-            <h2>Everything with your name on it</h2>
+            <span className="how-kicker">FIVE PILLARS OF A STRONG BRAND</span>
+            <h2>Built to stand apart</h2>
           </div>
 
           <div className="ribbon-stage">
@@ -322,9 +324,16 @@ export default function BrandingPage() {
               preserveAspectRatio="none"
               aria-hidden="true"
             >
+              <defs>
+                <linearGradient id="momento-gold-ribbon" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#A98A4E" />
+                  <stop offset="50%" stopColor="#C6A15B" />
+                  <stop offset="100%" stopColor="#E5C985" />
+                </linearGradient>
+              </defs>
               <path
                 d="M980 40 C 640 80, 320 260, 260 440 C 200 600, 760 660, 740 840 C 720 1000, 220 980, 260 1120 C 300 1220, 560 1210, 520 1140"
-                stroke="#b8e04e"
+                stroke="url(#momento-gold-ribbon)"
                 strokeWidth="15"
                 strokeLinecap="round"
                 strokeDasharray={dashLength}

@@ -13,15 +13,15 @@ function normalizePath(pathname: string): string {
 }
 
 function resolveTitle(path: string): string {
-  if (path === "") return "Succeedo — Digital Growth, SEO, Ads, Branding & Video";
-  if (path === "branding") return "Branding Agency — Succeedo";
+  if (path === "") return "MOMENTO GROWTH — Creative Growth & Brand Marketing Agency";
+  if (path === "branding") return "Brand Pillars & Showcase — MOMENTO GROWTH";
   if (path.startsWith("branding-")) {
     const slug = path.slice("branding-".length);
     const brand = brands.find((b) => b.slug === slug);
-    return brand ? `${brand.name} Case Study — Succeedo` : "Page Not Found — Succeedo";
+    return brand ? `${brand.name} — MOMENTO GROWTH` : "Page Not Found — MOMENTO GROWTH";
   }
   const service = services.find((s) => s.path === path);
-  return service ? `${service.name} — Succeedo` : "Page Not Found — Succeedo";
+  return service ? `${service.name} — MOMENTO GROWTH` : "Page Not Found — MOMENTO GROWTH";
 }
 
 export default function App() {

@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { OPERATIONAL_FRAMEWORK } from "@/data/brandConfig";
 import type { Service } from "@/data/services";
 import Arrow from "@/components/Arrow";
 import Button from "@/components/Button";
@@ -6,17 +7,10 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFab from "@/components/WhatsAppFab";
 
-const PROCESS_STEPS = [
-  ["Audit", "Your market, competitors and current numbers."],
-  ["Plan", "One focused plan, channel by channel."],
-  ["Make", "Everything made by our in-house team."],
-  ["Optimise", "More budget and energy on what wins."],
-] as const;
-
 export default function ServicePage({ service }: { service: Service }) {
   return (
     <>
-      <Header ctaLabel="Book a strategy call" />
+      <Header ctaLabel="Book a consultation" />
       <main id="main-content">
         <section className="inner-hero">
           <img src={service.hero} alt="" decoding="async" />
@@ -25,7 +19,7 @@ export default function ServicePage({ service }: { service: Service }) {
             <span className="eyebrow">{service.kicker}</span>
             <h1>{service.title}</h1>
             <p>{service.lead}</p>
-            <Button>Book a strategy call</Button>
+            <Button>Request diagnostic audit</Button>
           </div>
         </section>
         <section className="statement">
@@ -35,10 +29,10 @@ export default function ServicePage({ service }: { service: Service }) {
         <section className="capabilities">
           <div className="section-head">
             <div>
-              <span className="eyebrow dark-eye">What we do</span>
+              <span className="eyebrow dark-eye">Capabilities</span>
               <h2>{service.section}</h2>
             </div>
-            <Button>Get pricing &amp; catalogue</Button>
+            <Button>Get custom scope</Button>
           </div>
           <div className="cap-grid">
             {service.items.map(([title, text], i) => (
@@ -55,19 +49,19 @@ export default function ServicePage({ service }: { service: Service }) {
             ))}
           </div>
         </section>
-        <section className="process">
-          <span className="eyebrow">How we work</span>
+        <section className="process process--ivory">
+          <span className="eyebrow dark-eye">Four-stage operational framework</span>
           <h2>
-            Clear before clever.
+            Consultative diagnosis.
             <br />
-            Measured every week.
+            Custom ROI pricing.
           </h2>
           <div>
-            {PROCESS_STEPS.map(([step, description], i) => (
-              <article key={step}>
-                <b>0{i + 1}</b>
-                <h3>{step}</h3>
-                <p>{description}</p>
+            {OPERATIONAL_FRAMEWORK.map((item) => (
+              <article key={item.stage}>
+                <b>{item.stage}</b>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
               </article>
             ))}
           </div>

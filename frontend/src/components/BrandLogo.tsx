@@ -1,26 +1,39 @@
-export default function BrandLogo({ darkText = false }: { darkText?: boolean }) {
+import { useState } from "react";
+import { BRAND } from "@/data/brandConfig";
+
+type BrandLogoVariant = "nav" | "footer" | "preloader" | "drawer";
+
+export default function BrandLogo({
+  darkText = false,
+  footer = false,
+  onLight = false,
+  variant,
+}: {
+  darkText?: boolean;
+  footer?: boolean;
+  onLight?: boolean;
+  variant?: BrandLogoVariant;
+}) {
+  const [src, setSrc] = useState<string>(BRAND.logoSrc);
+  const resolvedVariant: BrandLogoVariant = variant ?? (footer ? "footer" : "nav");
+  const useDarkContainer = onLight || darkText;
+  const isFallbackJpg = src === BRAND.logoFallbackSrc;
+
   return (
-    <span className={`brand-logo ${darkText ? "is-dark" : ""}`}>
-      <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true">
-        <defs>
-          <pattern
-            id="succeedo-stripes"
-            width="4"
-            height="4"
-            patternUnits="userSpaceOnUse"
-            patternTransform="rotate(42)"
-          >
-            <rect width="2.2" height="4" fill="#b8e04e" />
-          </pattern>
-        </defs>
-        <circle cx="18" cy="18" r="17" fill="url(#succeedo-stripes)" />
-      </svg>
-      <span className="brand-wordmark">
-        <strong>
-          Succeedo<i aria-hidden="true" />
-        </strong>
-        <small>Digital Marketing</small>
-      </span>
+    <span
+      className={`brand-logo brand-logo--${resolvedVariant} ${useDarkContainer ? "brand-logo--on-light" : ""}`}
+    >
+      <img
+        src={src}
+        alt={BRAND.name}
+        className={`brand-logo-img ${isFallbackJpg ? "brand-logo-img--blend" : ""}`}
+        decoding="async"
+        onError={() => {
+          if (src !== BRAND.logoFallbackSrc) {
+            setSrc(BRAND.logoFallbackSrc);
+          }
+        }}
+      />
     </span>
   );
 }

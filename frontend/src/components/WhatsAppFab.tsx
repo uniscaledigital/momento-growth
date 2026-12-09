@@ -1,16 +1,37 @@
+import { BRAND } from "@/data/brandConfig";
+import { InstagramIcon, PhoneIcon, WhatsAppIcon } from "./Icons";
+
 export default function WhatsAppFab() {
   return (
-    <a
-      className="wa-fab"
-      href="https://wa.me/919391285647"
-      target="_blank"
-      rel="noreferrer"
-      aria-label="Chat on WhatsApp"
-    >
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
-        <path d="M12.04 2a9.9 9.9 0 0 0-8.43 15.1L2.5 21.5l4.53-1.18A9.92 9.92 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.18.11-1.9-.12a17.4 17.4 0 0 1-1.73-.64c-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13s.78-2.22 1.05-2.52c.28-.3.6-.38.8-.38h.58c.19 0 .44-.07.68.52.25.6.84 2.08.92 2.23.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.37 2.45 1.52.3.15.48.13.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.22.58.35.07.13.07.75-.17 1.43Z" />
-      </svg>
-      <span>WhatsApp us</span>
-    </a>
+    <div className="fab-stack" aria-label="Quick contact actions">
+      <a
+        className="fab-pill fab-pill--ig"
+        href={BRAND.instagramUrl}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Follow Momento Growth on Instagram @momento_growth"
+      >
+        <InstagramIcon size={16} />
+        <span>Instagram</span>
+      </a>
+      <a
+        className="fab-pill fab-pill--call"
+        href={BRAND.phoneHref}
+        aria-label={`Call Us at ${BRAND.phoneDisplay}`}
+      >
+        <PhoneIcon size={16} />
+        <span>Call Us</span>
+      </a>
+      <a
+        className="fab-pill fab-pill--wa"
+        href={BRAND.whatsappUrl}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`Chat on WhatsApp ${BRAND.whatsappDisplay}`}
+      >
+        <WhatsAppIcon size={17} />
+        <span>WhatsApp</span>
+      </a>
+    </div>
   );
 }

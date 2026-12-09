@@ -1,4 +1,11 @@
 import { useEffect, useState, type CSSProperties } from "react";
+import {
+  BRAND,
+  DIFFERENTIATORS,
+  EXCLUSIVITY_POLICY,
+  OPERATIONAL_FRAMEWORK,
+  TARGET_INDUSTRIES,
+} from "@/data/brandConfig";
 import { services } from "@/data/services";
 import Arrow from "@/components/Arrow";
 import Button from "@/components/Button";
@@ -7,23 +14,19 @@ import Footer from "@/components/Footer";
 import WhatsAppFab from "@/components/WhatsAppFab";
 
 const SEARCH_QUERIES = [
-  "best dentist near me",
-  "school admission",
-  "skin clinic vijayawada",
-  "digital marketing agency",
+  "slow social media growth",
+  "creative agency warangal",
+  "local seo hanamkonda kazipet",
+  "commercial video production",
 ] as const;
 
-const MARQUEE_CLIENTS = [
-  "Haute Cuisine",
-  "Goldiam",
-  "Raaga Signature",
-  "Influence",
-  "TONI&GUY",
-  "BOSCH",
-  "Srinivasa",
-  "BEDSINDIA",
-  "Srikanth Spine",
-  "Dr. Rao’s",
+const MARQUEE_ITEMS = [
+  BRAND.name,
+  "Tri-Cities • Telangana",
+  ...BRAND.fivePillars,
+  "Category Exclusivity",
+  "Diagnostic Strategy",
+  "Commercial Cinematography",
 ] as const;
 
 function useTypewriterQuery(): string {
@@ -79,39 +82,39 @@ export default function HomePage() {
           <div className="shooting-star" aria-hidden="true" />
           <div className="hero-grid">
             <div className="hero-left reveal">
-              <div className="search-pill" aria-label="Live search example">
+              <div className="search-pill" aria-label="Live creative search example">
                 <span>⌕</span>
                 <strong>{typedQuery}</strong>
                 <i aria-hidden="true" />
               </div>
               <h1>
-                Your customers
+                Tired of slow
                 <br />
-                are <em>searching.</em>
+                social <em>growth?</em>
               </h1>
             </div>
             <div className="hero-right reveal delay">
               <h2>
-                Be what
+                Creative
                 <br />
-                they find.
+                marketing.
               </h2>
               <p>
-                SEO, ads, websites, branding and video. From the first search to a full order book.
+                {BRAND.tagline} {BRAND.positioning}
               </p>
               <div>
-                <Button>Book a call</Button>
+                <Button>Book a consultation</Button>
                 <a className="text-link" href="/branding">
-                  View our work <Arrow />
+                  Explore brand &amp; work <Arrow />
                 </a>
               </div>
             </div>
           </div>
 
-          <div className="client-marquee" aria-label="Selected client brands">
+          <div className="client-marquee" aria-label="Momento Growth positioning and pillars">
             <div className="client-marquee-track">
-              {[...MARQUEE_CLIENTS, ...MARQUEE_CLIENTS].map((client, idx) => (
-                <span key={`${client}-${idx}`}>{client}</span>
+              {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+                <span key={`${item}-${idx}`}>{item}</span>
               ))}
             </div>
           </div>
@@ -120,12 +123,13 @@ export default function HomePage() {
         <section className="services-section" id="services">
           <div className="section-head">
             <div>
-              <span className="eyebrow dark-eye">Our services</span>
+              <span className="eyebrow dark-eye">Six core services</span>
               <h2>
-                Being found is half the sale. <span>We handle both halves.</span>
+                Your brand needs creative marketing.{" "}
+                <span>Built for authority and revenue growth.</span>
               </h2>
             </div>
-            <Button>Book a call</Button>
+            <Button>Request diagnosis</Button>
           </div>
           <div className="service-grid">
             {services.map((s, i) => (
@@ -150,28 +154,87 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="proof">
+        <section className="proof" id="about">
           <div className="proof-title">
-            <span className="eyebrow">What numbers say</span>
+            <span className="eyebrow">Why Momento Growth</span>
             <h2>
-              Marketers lie.
+              Compete on
               <br />
-              <em>Numbers don’t.</em>
+              <em>memory.</em>
             </h2>
+            <p className="proof-copy">{BRAND.description}</p>
+            <span className="proof-region-tag">{BRAND.regions}</span>
           </div>
           <div className="stats scroll-reveal">
+            {DIFFERENTIATORS.map((diff) => (
+              <div key={diff.number}>
+                <strong>{diff.number}</strong>
+                <div className="diff-copy">
+                  <b>{diff.title}</b>
+                  <span>{diff.description}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="process" id="process">
+          <span className="eyebrow dark-eye">Operational framework</span>
+          <h2>
+            Consultative diagnosis.
+            <br />
+            Zero generic packages.
+          </h2>
+          <div>
+            {OPERATIONAL_FRAMEWORK.map((item, i) => (
+              <article
+                className="scroll-reveal"
+                style={{ "--delay": `${i * 80}ms` } as CSSProperties}
+                key={item.stage}
+              >
+                <b>{item.stage}</b>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="industries-section" id="industries">
+          <div className="section-head">
             <div>
-              <strong>100+</strong>
-              <span>clients grown</span>
+              <span className="eyebrow dark-eye">Target industries</span>
+              <h2>
+                Six priority sectors across the Tri-Cities.{" "}
+                <span>Dedicated focus per vertical.</span>
+              </h2>
             </div>
+            <Button>Check sector availability</Button>
+          </div>
+          <div className="cap-grid">
+            {TARGET_INDUSTRIES.map((industry, i) => (
+              <article
+                className="scroll-reveal"
+                style={{ "--delay": `${i * 70}ms` } as CSSProperties}
+                key={industry.number}
+              >
+                <span>SECTOR {industry.number}</span>
+                <h3>{industry.title}</h3>
+                <p>{industry.description}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="exclusivity-banner scroll-reveal">
             <div>
-              <strong>167</strong>
-              <span>industries understood</span>
+              <span className="eyebrow">{EXCLUSIVITY_POLICY.kicker}</span>
+              <h3>{EXCLUSIVITY_POLICY.headline}</h3>
+              <p>{EXCLUSIVITY_POLICY.description}</p>
             </div>
-            <div>
-              <strong>$13.5M+</strong>
-              <span>generated</span>
-            </div>
+            <a className="button button--light" href={BRAND.whatsappUrl} target="_blank" rel="noreferrer">
+              Consult on WhatsApp
+              <Arrow />
+            </a>
           </div>
         </section>
       </main>

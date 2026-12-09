@@ -1,6 +1,6 @@
-# MomentoGrowth (Succeedo)
+# MOMENTO GROWTH
 
-Marketing agency website built with React 19, TypeScript, Tailwind CSS v4, Vite 8, and a lightweight Node.js API deployable on Vercel.
+Creative Digital Marketing Agency website built with React 19, TypeScript, Tailwind CSS v4, Vite 8, and a lightweight Node.js API deployable on Vercel.
 
 ## Project Structure
 

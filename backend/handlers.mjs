@@ -156,7 +156,7 @@ export async function handleContact(req, res) {
     console.error("Failed to persist/deliver contact submission:", error);
     return sendJson(res, 503, {
       ok: false,
-      error: "Unable to record your request right now. Please call +91 93912 85647 or email info@succeedodm.com.",
+      error: "Unable to record your request right now. Please WhatsApp or call +91 75691 02251 or message @momento_growth on Instagram.",
     });
   }
 

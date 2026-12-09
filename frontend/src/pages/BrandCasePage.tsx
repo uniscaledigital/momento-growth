@@ -1,47 +1,39 @@
+import { BRAND } from "@/data/brandConfig";
 import type { Brand } from "@/data/brands";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 export default function BrandCasePage({ brand }: { brand: Brand }) {
-  const isRaaga = brand.slug === "raaga";
+  const heroSrc = brand.hero ?? brand.thumb;
+  const gallery = brand.gallery ?? [];
 
   return (
     <>
       <Header />
       <main id="main-content" className="case-page">
         <section className="case-hero">
-          <img
-            src={
-              isRaaga
-                ? "/assets/brand/p/raaga-02-l.webp"
-                : `/assets/brand/shot-${brand.slug}-s.webp`
-            }
-            alt=""
-            decoding="async"
-          />
-          <a href="/branding">← All brands</a>
+          <img src={heroSrc} alt="" decoding="async" />
+          <a href="/branding">← All showcases</a>
           <div>
             <span className="eyebrow">{brand.category}</span>
             <h1>{brand.name}</h1>
           </div>
         </section>
         <section className="case-intro">
-          <span className="eyebrow dark-eye">About the brand</span>
-          <h2>
-            A complete identity made to feel confident, distinctive and ready for day one.
-          </h2>
+          <span className="eyebrow dark-eye">Editable showcase template</span>
+          <h2>{BRAND.fivePillarsSummary}</h2>
           <p>
-            Every touchpoint, from typography and colour to signage and packaging, was designed as
-            one clear system.
+            Template showcase slot ready for verified MOMENTO GROWTH client photography, diagnostic
+            strategy notes and creative deliverables across {BRAND.regionsShort}.
           </p>
         </section>
-        {isRaaga && (
+        {gallery.length > 0 && (
           <section className="case-images">
-            {["00", "01"].map((n, i) => (
+            {gallery.map((src, i) => (
               <img
-                key={n}
-                src={`/assets/brand/p/raaga-${n}-s.webp`}
-                alt={`Raaga identity application ${i + 1}`}
+                key={src}
+                src={src}
+                alt={`${brand.name} visual application ${i + 1}`}
                 loading="lazy"
                 decoding="async"
               />
