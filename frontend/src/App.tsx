@@ -1,15 +1,24 @@
 import { useCallback, useEffect, useState } from "react";
 import { brands } from "@/data/brands";
-import { services } from "@/data/services";
 import Preloader from "@/components/Preloader";
 import BrandCasePage from "@/pages/BrandCasePage";
 import BrandingPage from "@/pages/BrandingPage";
 import HomePage from "@/pages/HomePage";
 import NotFoundPage from "@/pages/NotFoundPage";
-import ServicePage from "@/pages/ServicePage";
 
 function normalizePath(pathname: string): string {
   return pathname.replace(/^\/|\/$/g, "");
+}
+
+function normalizeHash(hash: string): string {
+  return hash.replace(/^#/, "");
+}
+
+function getCurrentRoute() {
+  return {
+    path: normalizePath(window.location.pathname),
+    hash: normalizeHash(window.location.hash),
+  };
 }
 
 function resolveTitle(path: string): string {
@@ -20,17 +29,17 @@ function resolveTitle(path: string): string {
     const brand = brands.find((b) => b.slug === slug);
     return brand ? `${brand.name} — MOMENTO GROWTH` : "Page Not Found — MOMENTO GROWTH";
   }
-  const service = services.find((s) => s.path === path);
-  return service ? `${service.name} — MOMENTO GROWTH` : "Page Not Found — MOMENTO GROWTH";
+  return "Page Not Found — MOMENTO GROWTH";
 }
 
 export default function App() {
-  const [path, setPath] = useState(() => normalizePath(window.location.pathname));
+  const [route, setRoute] = useState(getCurrentRoute);
+  const { path, hash } = route;
   const [showPreloader, setShowPreloader] = useState(() => normalizePath(window.location.pathname) === "");
   const finishPreloader = useCallback(() => setShowPreloader(false), []);
 
   useEffect(() => {
-    const onPopState = () => setPath(normalizePath(window.location.pathname));
+    const onPopState = () => setRoute(getCurrentRoute());
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
@@ -63,24 +72,35 @@ export default function App() {
 
       event.preventDefault();
       const nextPath = normalizePath(url.pathname);
+      const nextHash = normalizeHash(url.hash);
       if (url.href !== window.location.href) {
         window.history.pushState(null, "", url.pathname + url.search + url.hash);
       }
-      setPath(nextPath);
-
-      if (url.hash) {
-        const hashId = url.hash.slice(1);
-        window.requestAnimationFrame(() => {
-          document.getElementById(hashId)?.scrollIntoView();
-        });
-      } else {
-        window.scrollTo(0, 0);
-      }
+      setRoute({ path: nextPath, hash: nextHash });
     };
 
     document.addEventListener("click", onDocumentClick);
     return () => document.removeEventListener("click", onDocumentClick);
   }, []);
+
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+
+    let raf2 = 0;
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        document.getElementById(hash)?.scrollIntoView({ behavior: "auto", block: "start" });
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      if (raf2) window.cancelAnimationFrame(raf2);
+    };
+  }, [path, hash]);
 
   useEffect(() => {
     document.title = resolveTitle(path);
@@ -120,8 +140,7 @@ export default function App() {
     const brand = brands.find((b) => b.slug === slug);
     view = brand ? <BrandCasePage brand={brand} /> : <NotFoundPage />;
   } else {
-    const service = services.find((s) => s.path === path);
-    view = service ? <ServicePage service={service} /> : <NotFoundPage />;
+    view = <NotFoundPage />;
   }
 
   return (

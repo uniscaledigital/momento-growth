@@ -1,13 +1,6 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import {
-  BRAND,
-  DIFFERENTIATORS,
-  EXCLUSIVITY_POLICY,
-  OPERATIONAL_FRAMEWORK,
-  TARGET_INDUSTRIES,
-} from "@/data/brandConfig";
+import { BRAND, DIFFERENTIATORS, OPERATIONAL_FRAMEWORK } from "@/data/brandConfig";
 import { services } from "@/data/services";
-import Arrow from "@/components/Arrow";
 import Button from "@/components/Button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -103,10 +96,10 @@ export default function HomePage() {
                 {BRAND.tagline} {BRAND.positioning}
               </p>
               <div>
-                <Button>Book a consultation</Button>
-                <a className="text-link" href="/branding">
-                  Explore brand &amp; work <Arrow />
-                </a>
+                <Button variant="light">Book a consultation</Button>
+                <Button href="/branding" variant="outline">
+                  Explore brand &amp; work
+                </Button>
               </div>
             </div>
           </div>
@@ -123,33 +116,27 @@ export default function HomePage() {
         <section className="services-section" id="services">
           <div className="section-head">
             <div>
-              <span className="eyebrow dark-eye">Six core services</span>
+              <span className="eyebrow">Seven core services</span>
               <h2>
                 Your brand needs creative marketing.{" "}
                 <span>Built for authority and revenue growth.</span>
               </h2>
             </div>
-            <Button>Request diagnosis</Button>
+            <Button variant="light">Request diagnosis</Button>
           </div>
-          <div className="service-grid">
+          <div className="services-list">
             {services.map((s, i) => (
-              <a
-                className="service-card scroll-reveal"
-                style={{ "--delay": `${i * 70}ms` } as CSSProperties}
-                href={`/${s.path}`}
+              <article
+                className="service-row scroll-reveal"
+                style={{ "--delay": `${i * 55}ms` } as CSSProperties}
                 key={s.path}
               >
-                <img src={s.card} alt="" loading="lazy" decoding="async" />
-                <div className="card-shade" />
-                <div className="card-copy">
-                  <span>
-                    0{i + 1} / {s.name}
-                  </span>
-                  <h3>{s.cardTitle}</h3>
+                <span className="service-row-num">0{i + 1}</span>
+                <div className="service-row-body">
+                  <h3>{s.name}</h3>
                   <p>{s.cardText}</p>
-                  <Arrow />
                 </div>
-              </a>
+              </article>
             ))}
           </div>
         </section>
@@ -197,44 +184,6 @@ export default function HomePage() {
                 <p>{item.description}</p>
               </article>
             ))}
-          </div>
-        </section>
-
-        <section className="industries-section" id="industries">
-          <div className="section-head">
-            <div>
-              <span className="eyebrow dark-eye">Target industries</span>
-              <h2>
-                Six priority sectors across the Tri-Cities.{" "}
-                <span>Dedicated focus per vertical.</span>
-              </h2>
-            </div>
-            <Button>Check sector availability</Button>
-          </div>
-          <div className="cap-grid">
-            {TARGET_INDUSTRIES.map((industry, i) => (
-              <article
-                className="scroll-reveal"
-                style={{ "--delay": `${i * 70}ms` } as CSSProperties}
-                key={industry.number}
-              >
-                <span>SECTOR {industry.number}</span>
-                <h3>{industry.title}</h3>
-                <p>{industry.description}</p>
-              </article>
-            ))}
-          </div>
-
-          <div className="exclusivity-banner scroll-reveal">
-            <div>
-              <span className="eyebrow">{EXCLUSIVITY_POLICY.kicker}</span>
-              <h3>{EXCLUSIVITY_POLICY.headline}</h3>
-              <p>{EXCLUSIVITY_POLICY.description}</p>
-            </div>
-            <a className="button button--light" href={BRAND.whatsappUrl} target="_blank" rel="noreferrer">
-              Consult on WhatsApp
-              <Arrow />
-            </a>
           </div>
         </section>
       </main>

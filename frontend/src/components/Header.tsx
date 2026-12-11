@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { BRAND } from "@/data/brandConfig";
 import { services } from "@/data/services";
 import Arrow from "./Arrow";
@@ -25,8 +25,8 @@ export default function Header({
 
     if (!open) return;
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    document.documentElement.classList.add("menu-open");
+    document.body.classList.add("menu-open");
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -37,7 +37,8 @@ export default function Header({
     window.addEventListener("keydown", onKeyDown);
 
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.documentElement.classList.remove("menu-open");
+      document.body.classList.remove("menu-open");
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
@@ -51,11 +52,11 @@ export default function Header({
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <header className={`nav ${useLightNav ? "nav--light" : ""}`}>
-        <a className="logo" href="/" aria-label="MOMENTO GROWTH home">
+      <header className={`nav ${useLightNav ? "nav--light" : ""} ${open ? "nav--menu-open" : ""}`}>
+        <a className="logo" href="/" onClick={closeMenu} aria-label="MOMENTO GROWTH home">
           <BrandLogo variant="nav" onLight={useLightNav} />
         </a>
-        {!useLightNav && (
+        {!useLightNav && !open && (
           <nav className="navlinks" aria-label="Main navigation">
             <a href="/#services">Services</a>
             <a href="/#process">Framework</a>
@@ -73,10 +74,12 @@ export default function Header({
               <PhoneIcon size={16} />
             </a>
           )}
-          <a className={`book ${useLightNav ? "book--dark" : ""}`} href="#contact">
-            <span>{ctaLabel}</span>
-            <Arrow />
-          </a>
+          {!open && (
+            <a className={`book ${useLightNav ? "book--dark" : ""}`} href="#contact">
+              <span>{ctaLabel}</span>
+              <Arrow />
+            </a>
+          )}
           <button
             ref={menuButtonRef}
             type="button"
@@ -97,41 +100,25 @@ export default function Header({
         className={`menu ${open ? "menu--open" : ""}`}
         aria-hidden={!open}
       >
-        <div className="menu-brand-bar">
-          <a href="/" onClick={closeMenu} aria-label="MOMENTO GROWTH home">
-            <BrandLogo variant="drawer" />
-          </a>
-          <span className="menu-brand-region">{BRAND.regionsShort}</span>
-        </div>
         <div className="menu-shell">
           <div className="menu-col-services">
             <p className="eyebrow">Our services</p>
             <div className="menu-services">
               {services.map((s, i) => (
-                <a
-                  href={`/${s.path}`}
+                <div
                   key={s.path}
-                  className={i === activeIndex ? "is-active" : ""}
+                  className={`menu-service-item ${i === activeIndex ? "is-active" : ""}`}
+                  style={{ "--menu-i": i } as CSSProperties}
+                  tabIndex={0}
                   onMouseEnter={() => setActiveIndex(i)}
                   onFocus={() => setActiveIndex(i)}
-                  onClick={closeMenu}
                 >
-                  <span className="menu-arrow-slot" aria-hidden="true">
-                    <Arrow />
-                  </span>
                   <span className="menu-copy">
-                    <span className="menu-roll">
-                      <span className="menu-roll-track">
-                        <strong>{s.name}</strong>
-                        <strong className="menu-roll-lime" aria-hidden="true">
-                          {s.name}
-                        </strong>
-                      </span>
-                    </span>
+                    <strong className="menu-title">{s.name}</strong>
                     <small>{s.menuSubtitle}</small>
                   </span>
                   <span className="menu-num">0{i + 1}</span>
-                </a>
+                </div>
               ))}
             </div>
           </div>
@@ -147,9 +134,6 @@ export default function Header({
               </a>
               <a href="/#process" onClick={closeMenu}>
                 4-Step Framework
-              </a>
-              <a href="/#industries" onClick={closeMenu}>
-                Industries
               </a>
               <a href="/branding" onClick={closeMenu}>
                 Brand &amp; Showcase
@@ -181,12 +165,12 @@ export default function Header({
           </div>
 
           <div className="menu-col-preview">
-            <div className="menu-preview-card" key={activeService.path}>
-              <img src={activeService.card} alt="" decoding="async" />
+            <div className="menu-preview-card">
+              <img src={activeService.card} alt={activeService.name} decoding="async" />
               <div className="menu-preview-shade" />
-              <div className="menu-preview-body">
+              <div className="menu-preview-body" key={activeService.path}>
                 <span className="eyebrow">{activeService.previewKicker}</span>
-                <strong>{activeService.previewStat}</strong>
+                <strong>0{activeIndex + 1}</strong>
                 <p>{activeService.previewText}</p>
               </div>
             </div>
@@ -202,7 +186,7 @@ export default function Header({
               onClick={closeMenu}
             >
               <WhatsAppIcon size={16} />
-              <span style={{ marginLeft: 8 }}>WhatsApp {BRAND.whatsappDisplay}</span>
+              <span>WhatsApp {BRAND.whatsappDisplay}</span>
             </a>
             <div className="menu-social-row">
               <a href={BRAND.phoneHref} aria-label={`Call ${BRAND.phoneDisplay}`}>

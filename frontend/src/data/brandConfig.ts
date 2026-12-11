@@ -85,45 +85,6 @@ export const OPERATIONAL_FRAMEWORK = [
   },
 ] as const;
 
-export const TARGET_INDUSTRIES = [
-  {
-    number: "01",
-    title: "Healthcare & Specialty Care",
-    description:
-      "Multi-specialty hospitals, diagnostic clinics, fertility centres, dental chains and specialist doctors.",
-  },
-  {
-    number: "02",
-    title: "Retail & Auto Showrooms",
-    description:
-      "Automobile dealerships, commercial two-wheeler showrooms, jewellery boutiques and shopping malls.",
-  },
-  {
-    number: "03",
-    title: "Hospitality & Lifestyle",
-    description:
-      "Fine-dining restaurants, boutique cafes, luxury hotels, premium resorts and experiential dining.",
-  },
-  {
-    number: "04",
-    title: "Wellness & Personal Care",
-    description:
-      "Premium salons, luxury spas, fitness studios, aesthetic wellness clinics and strength gyms.",
-  },
-  {
-    number: "05",
-    title: "Real Estate & Infrastructure",
-    description:
-      "Residential township developers, commercial projects, interior architecture firms and luxury living brands.",
-  },
-  {
-    number: "06",
-    title: "Institutions & Professional",
-    description:
-      "Higher education academies, corporate event organisers, fashion labels and professional B2B services.",
-  },
-] as const;
-
 export const EXCLUSIVITY_POLICY = {
   kicker: "CATEGORY EXCLUSIVITY",
   headline: "One partner per industry in the Tri-Cities.",

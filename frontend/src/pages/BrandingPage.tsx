@@ -1,54 +1,11 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { BRAND, EXCLUSIVITY_POLICY } from "@/data/brandConfig";
+import { useEffect, useRef, useState, type CSSProperties, type SyntheticEvent } from "react";
+import { BRAND } from "@/data/brandConfig";
 import { brands } from "@/data/brands";
 import Arrow from "@/components/Arrow";
 import Button from "@/components/Button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFab from "@/components/WhatsAppFab";
-
-const HOW_WE_WORK_WORDS =
-  "Visual identity, brand voice, customer experience, trust and reputation. Five pillars that turn attention into memory.".split(
-    " ",
-  );
-
-const DELIVERABLES = [
-  {
-    lead: "01 Visual",
-    tail: "Identity",
-    thumb: "/assets/brand/shot-raaga-s.webp",
-    text: "Logo architecture, colour systems and typography crafted for instant recall.",
-    align: "right",
-  },
-  {
-    lead: "02 Brand",
-    tail: "Voice",
-    thumb: "/assets/brand/shot-kashmir-drizzle-s.webp",
-    text: "Social narratives, short-form scripts and copywriting that sound unmistakably like you.",
-    align: "left",
-  },
-  {
-    lead: "03 Customer",
-    tail: "Experience",
-    thumb: "/assets/brand/shot-gottipati-s.webp",
-    text: "Websites, digital assets and touchpoints built to convert visitors into footfall and leads.",
-    align: "right",
-  },
-  {
-    lead: "04 Built on",
-    tail: "Trust",
-    thumb: "/assets/brand/shot-kranti-s.webp",
-    text: "Commercial-grade production and single-client-per-sector loyalty across the Tri-Cities.",
-    align: "left",
-  },
-  {
-    lead: "05 Lasting",
-    tail: "Reputation",
-    thumb: "/assets/brand/shot-dr-raos-s.webp",
-    text: "Five pillars working together so customers remember you first, not your price.",
-    align: "center",
-  },
-] as const;
 
 const FAQS = [
   {
@@ -60,12 +17,12 @@ const FAQS = [
     a: "Within the Tri-Cities (Warangal, Hanamkonda and Kazipet), Momento Growth aims to partner with only one business per industry sector so our creative team gives dedicated strategic focus without managing competing brands.",
   },
   {
-    q: "What are the five pillars of a strong brand?",
-    a: "Building unforgettable brands through Visual Identity, Brand Voice, Customer Experience, Trust and Reputation — united with commercial-grade video production and performance distribution.",
+    q: "What creative deliverables are included in a brand partnership?",
+    a: "Every roadmap combines commercial-grade cinematography, scripted Reels and social narratives, cohesive visual identity assets, performance advertising and local search visibility tailored to your business goals.",
   },
   {
     q: "Which services can be combined after the diagnostic audit?",
-    a: "Depending on your diagnostic findings, your roadmap can combine Cinematography & Video Production, Content Strategy & Copywriting, Social Media Management, Performance Ads, Local SEO & Search Visibility, and Brand Development & Digital Assets.",
+    a: "Depending on your diagnostic findings, your roadmap can combine Cinematography & Video Production, Content Strategy & Copywriting, Social Media Management, Performance Ads, Local SEO & Search Visibility, Brand Development & Digital Assets, and Website Development.",
   },
   {
     q: "How do we check category availability and book a consultation?",
@@ -73,25 +30,34 @@ const FAQS = [
   },
 ] as const;
 
+const CLIENT_SHOWCASE_LOGOS = [
+  { pos: "tl", name: "Netha Vastra", src: "/assets/brand/netha-vastra.png" },
+  { pos: "tr", name: "Sunshine Dental Clinic", src: "/assets/brand/sunshine-dental-clinic.png" },
+  { pos: "bl", name: "Srasthu Swagruha Foods", src: "/assets/brand/srasthu-swagruha-foods.png" },
+  { pos: "br", name: "Kakatiya Tyres", src: "/assets/brand/kakatiya-tyres.png" },
+] as const;
+
+function fallbackToJpg(event: SyntheticEvent<HTMLImageElement>) {
+  const img = event.currentTarget;
+  if (!img.dataset.fb) {
+    img.dataset.fb = "1";
+    img.src = img.src.replace(/(?:-clean)?\.png$/i, ".jpg");
+  }
+}
+
 function clamp01(value: number): number {
   return Math.min(1, Math.max(0, value));
 }
 
 export default function BrandingPage() {
   const doorStageRef = useRef<HTMLDivElement>(null);
-  const wordsRef = useRef<HTMLElement>(null);
-  const ribbonStageRef = useRef<HTMLDivElement>(null);
   const [doorProgress, setDoorProgress] = useState(0);
-  const [wordProgress, setWordProgress] = useState(0);
-  const [ribbonProgress, setRibbonProgress] = useState(0.15);
   const [openFaq, setOpenFaq] = useState<number>(0);
 
   useEffect(() => {
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
       setDoorProgress(1);
-      setWordProgress(1);
-      setRibbonProgress(1);
       return;
     }
 
@@ -104,22 +70,6 @@ export default function BrandingPage() {
         const rect = doorEl.getBoundingClientRect();
         const scrollable = Math.max(1, doorEl.offsetHeight - window.innerHeight);
         setDoorProgress(clamp01(-rect.top / scrollable));
-      }
-
-      const wordsEl = wordsRef.current;
-      if (wordsEl) {
-        const rect = wordsEl.getBoundingClientRect();
-        const start = window.innerHeight * 0.85;
-        const end = window.innerHeight * 0.25;
-        setWordProgress(clamp01((start - rect.top) / Math.max(1, start - end)));
-      }
-
-      const ribbonEl = ribbonStageRef.current;
-      if (ribbonEl) {
-        const rect = ribbonEl.getBoundingClientRect();
-        const total = window.innerHeight + rect.height;
-        const passed = window.innerHeight - rect.top;
-        setRibbonProgress(clamp01(passed / Math.max(1, total)));
       }
     };
 
@@ -148,8 +98,6 @@ export default function BrandingPage() {
   };
 
   const doorsOpen = doorProgress > 0.35;
-  const dashLength = 2100;
-  const dashOffset = Math.round(dashLength * (1 - ribbonProgress));
 
   return (
     <>
@@ -164,22 +112,19 @@ export default function BrandingPage() {
                 transform: `scale(${0.94 + doorProgress * 0.06})`,
               }}
             >
-              <div className="door-float-card door-float-card--tl">
-                <img src="/assets/brand/shot-raaga-s.webp" alt="Hospitality sector showcase" decoding="async" />
-              </div>
-              <div className="door-float-card door-float-card--tr">
-                <img src="/assets/brand/shot-gottipati-s.webp" alt="Healthcare sector showcase" decoding="async" />
-              </div>
-              <div className="door-float-card door-float-card--bl">
-                <img
-                  src="/assets/brand/shot-kashmir-drizzle-s.webp"
-                  alt="Retail packaging showcase"
-                  decoding="async"
-                />
-              </div>
-              <div className="door-float-card door-float-card--br">
-                <img src="/assets/brand/shot-kairo-s.webp" alt="Lifestyle brand showcase" decoding="async" />
-              </div>
+              {CLIENT_SHOWCASE_LOGOS.map((logo) => (
+                <figure className={`door-float-card door-float-card--${logo.pos}`} key={logo.name}>
+                  <div className="door-float-media">
+                    <img
+                      src={logo.src}
+                      alt={`${logo.name} logo`}
+                      decoding="async"
+                      onError={fallbackToJpg}
+                    />
+                  </div>
+                  <figcaption>{logo.name}</figcaption>
+                </figure>
+              ))}
 
               <div className="door-reveal-center">
                 <h2>
@@ -246,33 +191,10 @@ export default function BrandingPage() {
           </div>
         </section>
 
-        <section className="how-we-work" ref={wordsRef}>
-          <span className="how-kicker">THE FIVE PILLARS</span>
-          <div className="how-words-wrap">
-            <span className="how-badge how-badge--left">Diagnostic Approach</span>
-            <h2 className="how-words" aria-label={HOW_WE_WORK_WORDS.join(" ")}>
-              {HOW_WE_WORK_WORDS.map((word, idx) => {
-                const threshold = idx / HOW_WE_WORK_WORDS.length;
-                const active = wordProgress >= threshold;
-                const mid = wordProgress >= threshold - 0.08 && !active;
-                return (
-                  <span
-                    key={`${word}-${idx}`}
-                    className={`how-word ${active ? "is-ink" : mid ? "is-olive" : ""}`}
-                  >
-                    {word}{" "}
-                  </span>
-                );
-              })}
-            </h2>
-            <span className="how-badge how-badge--right">1 Client Per Sector</span>
-          </div>
-        </section>
-
         <section className="portfolio" id="work">
           <div className="portfolio-head">
-            <span className="eyebrow">SECTOR SHOWCASE TEMPLATES</span>
-            <h2>Built across six priority industries</h2>
+            <span className="eyebrow">BRANDS WE'VE WORKED WITH</span>
+            <h2>Brands we've helped grow, shape and bring to life.</h2>
           </div>
 
           <div className="brand-grid brand-grid--3">
@@ -283,12 +205,15 @@ export default function BrandingPage() {
                 href={`/branding-${brand.slug}`}
                 key={brand.slug}
               >
-                <img
-                  src={brand.thumb}
-                  alt={`${brand.name} preview`}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <div className="brand-card-image">
+                  <img
+                    src={brand.thumb}
+                    alt={brand.name}
+                    loading="lazy"
+                    decoding="async"
+                    onError={brand.isLogo ? fallbackToJpg : undefined}
+                  />
+                </div>
                 <div>
                   <h3>{brand.name}</h3>
                   <span>{brand.category}</span>
@@ -296,65 +221,6 @@ export default function BrandingPage() {
                 </div>
               </a>
             ))}
-
-            <a className="brand-next-card scroll-reveal" href="#contact">
-              <span className="next-kicker">{EXCLUSIVITY_POLICY.kicker}</span>
-              <h3>
-                Your
-                <br />
-                <em>sector?</em>
-              </h3>
-              <p>{EXCLUSIVITY_POLICY.headline} Check availability in Warangal, Hanamkonda &amp; Kazipet.</p>
-              <Arrow />
-            </a>
-          </div>
-        </section>
-
-        <section className="deliverables-ribbon" id="deliverables" ref={ribbonStageRef}>
-          <div className="deliverables-head">
-            <span className="how-kicker">FIVE PILLARS OF A STRONG BRAND</span>
-            <h2>Built to stand apart</h2>
-          </div>
-
-          <div className="ribbon-stage">
-            <svg
-              className="ribbon-svg"
-              viewBox="0 0 1000 1250"
-              fill="none"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient id="momento-gold-ribbon" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#A98A4E" />
-                  <stop offset="50%" stopColor="#C6A15B" />
-                  <stop offset="100%" stopColor="#E5C985" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M980 40 C 640 80, 320 260, 260 440 C 200 600, 760 660, 740 840 C 720 1000, 220 980, 260 1120 C 300 1220, 560 1210, 520 1140"
-                stroke="url(#momento-gold-ribbon)"
-                strokeWidth="15"
-                strokeLinecap="round"
-                strokeDasharray={dashLength}
-                strokeDashoffset={dashOffset}
-              />
-            </svg>
-
-            <div className="ribbon-items">
-              {DELIVERABLES.map((item) => (
-                <article key={item.lead} className={`ribbon-item ribbon-item--${item.align}`}>
-                  <h3>
-                    <em>{item.lead}</em>
-                    <span className="ribbon-thumb">
-                      <img src={item.thumb} alt="" loading="lazy" decoding="async" />
-                    </span>
-                    <span>{item.tail}</span>
-                  </h3>
-                  <p className="ribbon-pill">{item.text}</p>
-                </article>
-              ))}
-            </div>
           </div>
         </section>
 

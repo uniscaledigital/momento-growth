@@ -145,16 +145,13 @@ export default function Footer() {
         <div>
           <b>Services</b>
           {services.map((s) => (
-            <a href={`/${s.path}`} key={s.path}>
-              {s.name}
-            </a>
+            <span key={s.path}>{s.name}</span>
           ))}
         </div>
         <div>
           <b>Agency</b>
           <a href="/#about">Why Momento Growth</a>
           <a href="/#process">4-Step Framework</a>
-          <a href="/#industries">Target Industries</a>
           <a href="/branding">Brand &amp; Showcase</a>
           <a href="/branding#faq">FAQ</a>
         </div>
