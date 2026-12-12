@@ -4,6 +4,7 @@ import { services } from "@/data/services";
 import Button from "@/components/Button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import FounderProfile from "@/components/FounderProfile";
 import WhatsAppFab from "@/components/WhatsAppFab";
 
 const SEARCH_QUERIES = [
@@ -186,6 +187,7 @@ export default function HomePage() {
             ))}
           </div>
         </section>
+        <FounderProfile />
       </main>
       <Footer />
     </>

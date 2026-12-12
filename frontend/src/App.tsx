@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { brands } from "@/data/brands";
 import { pauseAllVideos } from "@/lib/videoPlayback";
 import Preloader from "@/components/Preloader";
@@ -37,6 +37,7 @@ function resolveTitle(path: string): string {
 export default function App() {
   const [route, setRoute] = useState(getCurrentRoute);
   const { path, hash } = route;
+  const previousPath = useRef(path);
   const [showPreloader, setShowPreloader] = useState(() => normalizePath(window.location.pathname) === "");
   const finishPreloader = useCallback(() => setShowPreloader(false), []);
 
@@ -86,8 +87,10 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const enteredHome = path === "" && previousPath.current !== path;
+    previousPath.current = path;
     if (!hash) {
-      window.scrollTo({ top: 0, behavior: path === "branding" ? "instant" : "auto" });
+      window.scrollTo({ top: 0, behavior: path === "branding" || enteredHome ? "instant" : "auto" });
       return;
     }
 

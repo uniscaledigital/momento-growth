@@ -93,6 +93,17 @@ export default function Header({
   }, [open]);
 
   const closeMenu = () => setOpen(false);
+  const followLogo = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    closeMenu();
+    if (window.location.pathname !== "/" || window.location.hash) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    // Let the drawer release its scroll lock before moving the page.
+    window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "auto" }));
+  };
   const followMobileLink = (event: MouseEvent<HTMLAnchorElement>) => {
     closeMenu();
     const { href, hash } = event.currentTarget;
@@ -114,7 +125,7 @@ export default function Header({
         Skip to content
       </a>
       <header className={`nav ${useLightNav ? "nav--light" : ""} ${open ? "nav--menu-open" : ""} ${hiddenOnScroll && !open ? "nav--hidden" : ""}`}>
-        <a className="logo" href="/" onClick={closeMenu} aria-label="MOMENTO GROWTH home">
+        <a className="logo" href="/" onClick={followLogo} aria-label="MOMENTO GROWTH home">
           <BrandLogo variant="nav" onLight={useLightNav} />
         </a>
         {!useLightNav && !open && (
