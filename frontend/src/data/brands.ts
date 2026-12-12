@@ -30,21 +30,21 @@ export type Brand = {
 function reelRef(
   folder: string,
   id: string,
-  options?: { video?: string; thumbnail?: string },
+  options?: { video?: string | true; thumbnail?: string },
 ): BrandReel {
+  const expectedMp4Path = `/assets/brand-reels/${folder}/${id}.mp4`;
   return {
     id,
     instagramReelUrl: `https://www.instagram.com/reel/${id}/`,
-    expectedMp4Path: `/assets/brand-reels/${folder}/${id}.mp4`,
-    video: options?.video,
+    expectedMp4Path,
+    video: options?.video === true ? expectedMp4Path : options?.video,
     thumbnail: options?.thumbnail,
   };
 }
 
 /**
- * Centralized brand and Instagram Reels configuration for all 8 verified
- * Momento Growth client brands. Add `video: "/assets/brand-reels/<folder>/<id>.mp4"`
- * inside `reelRef(...)` as original MP4 assets are placed in `public/assets/brand-reels/`.
+ * Centralized brand and Instagram Reels configuration for Momento Growth.
+ * Set `video: true` once the verified MP4 is present at the expected path.
  */
 export const brands: Brand[] = [
   {
@@ -165,5 +165,29 @@ export const brands: Brand[] = [
     instagramUsername: "vespa_aprilia_warangal",
     instagramUrl: "https://www.instagram.com/vespa_aprilia_warangal/",
     reels: [reelRef("prince-autocrafts", "DgSP-s_P55c", { video: "/assets/brand-reels/prince-autocrafts/DgSP-s_P55c.mp4" })],
+  },
+  {
+    slug: "aqua-me",
+    name: "Aqua Me",
+    category: "Packaged Drinking Water & Beverages",
+    logo: "/assets/brand/aqua-me-clean.png",
+    thumb: "/assets/brand/aqua-me-clean.png",
+    isLogo: true,
+    reelsFolder: "aqua-me",
+    instagramUsername: "aquame.official",
+    instagramUrl: "https://www.instagram.com/aquame.official/",
+    reels: [reelRef("aqua-me", "DgxGB9MS2UO", { video: true })],
+  },
+  {
+    slug: "laggam-by-abhiram",
+    name: "Laggam by Abhiram Eventzz",
+    category: "Weddings & Event Management",
+    logo: "/assets/brand/laggam-by-abhiram-clean.png",
+    thumb: "/assets/brand/laggam-by-abhiram-clean.png",
+    isLogo: true,
+    reelsFolder: "laggam-by-abhiram",
+    instagramUsername: "abhiram_ar__",
+    instagramUrl: "https://www.instagram.com/abhiram_ar__/",
+    reels: [reelRef("laggam-by-abhiram", "DgP9J64ThL_", { video: true })],
   },
 ];

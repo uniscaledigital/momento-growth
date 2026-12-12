@@ -8,14 +8,54 @@ import { InstagramIcon, PhoneIcon, WhatsAppIcon } from "./Icons";
 export default function Header({
   ctaLabel = "Book a call",
   theme = "dark",
+  contactHref = "#contact",
 }: {
   ctaLabel?: string;
   theme?: "dark" | "light";
+  contactHref?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [hiddenOnScroll, setHiddenOnScroll] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const threshold = 12;
+    const topZone = 24;
+    let referenceY = Math.max(0, window.scrollY);
+    let hidden = false;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const y = Math.max(0, window.scrollY);
+      const nextHidden = y <= topZone
+        ? false
+        : hidden ? referenceY - y < threshold : y - referenceY >= threshold;
+
+      if (nextHidden !== hidden) {
+        hidden = nextHidden;
+        referenceY = y;
+        setHiddenOnScroll(hidden);
+      } else if (y <= topZone) {
+        referenceY = y;
+      } else {
+        // Track the furthest point in the current direction to ignore small reversals.
+        referenceY = hidden ? Math.max(referenceY, y) : Math.min(referenceY, y);
+      }
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   useEffect(() => {
     const el = menuRef.current;
@@ -52,7 +92,7 @@ export default function Header({
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <header className={`nav ${useLightNav ? "nav--light" : ""} ${open ? "nav--menu-open" : ""}`}>
+      <header className={`nav ${useLightNav ? "nav--light" : ""} ${open ? "nav--menu-open" : ""} ${hiddenOnScroll && !open ? "nav--hidden" : ""}`}>
         <a className="logo" href="/" onClick={closeMenu} aria-label="MOMENTO GROWTH home">
           <BrandLogo variant="nav" onLight={useLightNav} />
         </a>
@@ -61,7 +101,7 @@ export default function Header({
             <a href="/#services">Services</a>
             <a href="/#process">Framework</a>
             <a href="/branding">Brand &amp; work</a>
-            <a href="#contact">Contact</a>
+            <a href={contactHref}>Contact</a>
           </nav>
         )}
         <div className="nav-actions">
@@ -75,7 +115,7 @@ export default function Header({
             </a>
           )}
           {!open && (
-            <a className={`book ${useLightNav ? "book--dark" : ""}`} href="#contact">
+            <a className={`book ${useLightNav ? "book--dark" : ""}`} href={contactHref}>
               <span>{ctaLabel}</span>
               <Arrow />
             </a>
@@ -138,7 +178,7 @@ export default function Header({
               <a href="/branding" onClick={closeMenu}>
                 Brand &amp; Showcase
               </a>
-              <a href="#contact" onClick={closeMenu}>
+              <a href={contactHref} onClick={closeMenu}>
                 Contact
               </a>
             </div>
@@ -174,7 +214,7 @@ export default function Header({
                 <p>{activeService.previewText}</p>
               </div>
             </div>
-            <a className="button button--light menu-preview-cta" href="#contact" onClick={closeMenu}>
+            <a className="button button--light menu-preview-cta" href={contactHref} onClick={closeMenu}>
               Book a diagnostic call
               <Arrow />
             </a>

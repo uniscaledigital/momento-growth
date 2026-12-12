@@ -3,34 +3,31 @@ import { InstagramIcon, PhoneIcon, WhatsAppIcon } from "./Icons";
 
 export default function WhatsAppFab() {
   return (
-    <div className="fab-stack" aria-label="Quick contact actions">
+    <div className="fab-stack" role="group" aria-label="Quick contact actions">
       <a
-        className="fab-pill fab-pill--ig"
+        className="fab-button"
         href={BRAND.instagramUrl}
         target="_blank"
-        rel="noreferrer"
+        rel="noopener noreferrer"
         aria-label="Follow Momento Growth on Instagram @momento_growth"
       >
-        <InstagramIcon size={16} />
-        <span>Instagram</span>
+        <InstagramIcon size={22} />
       </a>
       <a
-        className="fab-pill fab-pill--call"
+        className="fab-button"
         href={BRAND.phoneHref}
         aria-label={`Call Us at ${BRAND.phoneDisplay}`}
       >
-        <PhoneIcon size={16} />
-        <span>Call Us</span>
+        <PhoneIcon size={22} />
       </a>
       <a
-        className="fab-pill fab-pill--wa"
+        className="fab-button"
         href={BRAND.whatsappUrl}
         target="_blank"
-        rel="noreferrer"
+        rel="noopener noreferrer"
         aria-label={`Chat on WhatsApp ${BRAND.whatsappDisplay}`}
       >
-        <WhatsAppIcon size={17} />
-        <span>WhatsApp</span>
+        <WhatsAppIcon size={22} />
       </a>
     </div>
   );

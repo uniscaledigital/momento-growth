@@ -5,7 +5,6 @@ import Arrow from "@/components/Arrow";
 import Button from "@/components/Button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import WhatsAppFab from "@/components/WhatsAppFab";
 
 export default function ServicePage({ service }: { service: Service }) {
   return (
@@ -68,7 +67,6 @@ export default function ServicePage({ service }: { service: Service }) {
         </section>
       </main>
       <Footer />
-      <WhatsAppFab />
     </>
   );
 }

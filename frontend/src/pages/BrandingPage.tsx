@@ -4,8 +4,9 @@ import { brands } from "@/data/brands";
 import Arrow from "@/components/Arrow";
 import Button from "@/components/Button";
 import Header from "@/components/Header";
+import ShowcaseLogo from "@/components/ShowcaseLogo";
 import Footer from "@/components/Footer";
-import WhatsAppFab from "@/components/WhatsAppFab";
+import { ArrowDownIcon } from "@/components/Icons";
 
 const FAQS = [
   {
@@ -114,7 +115,7 @@ export default function BrandingPage() {
             >
               {CLIENT_SHOWCASE_LOGOS.map((logo) => (
                 <figure className={`door-float-card door-float-card--${logo.pos}`} key={logo.name}>
-                  <div className="door-float-media">
+                  <div className="door-float-media showcase-logo">
                     <img
                       src={logo.src}
                       alt={`${logo.name} logo`}
@@ -186,7 +187,9 @@ export default function BrandingPage() {
               <span>
                 {BRAND.name} • {BRAND.regionsShort}
               </span>
-              <small>SCROLL TO OPEN ↓</small>
+              <small>
+                SCROLL TO OPEN <ArrowDownIcon size={12} />
+              </small>
             </button>
           </div>
         </section>
@@ -197,7 +200,7 @@ export default function BrandingPage() {
             <h2>Brands we've helped grow, shape and bring to life.</h2>
           </div>
 
-          <div className="brand-grid brand-grid--3">
+          <div className="brand-grid">
             {brands.map((brand, i) => (
               <a
                 className="scroll-reveal"
@@ -205,18 +208,14 @@ export default function BrandingPage() {
                 href={`/branding-${brand.slug}`}
                 key={brand.slug}
               >
-                <div className="brand-card-image">
-                  <img
-                    src={brand.thumb}
-                    alt={brand.name}
-                    loading="lazy"
-                    decoding="async"
-                    onError={brand.isLogo ? fallbackToJpg : undefined}
-                  />
+                <div className="brand-card-image showcase-logo" data-brand={brand.slug}>
+                  <ShowcaseLogo src={brand.thumb} name={brand.name} lazy />
                 </div>
-                <div>
-                  <h3>{brand.name}</h3>
-                  <span>{brand.category}</span>
+                <div className="brand-card-info">
+                  <div>
+                    <h3>{brand.name}</h3>
+                    <span>{brand.category}</span>
+                  </div>
                   <Arrow />
                 </div>
               </a>
@@ -253,7 +252,6 @@ export default function BrandingPage() {
         </section>
       </main>
       <Footer />
-      <WhatsAppFab />
     </>
   );
 }

@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { brands } from "@/data/brands";
+import { pauseAllVideos } from "@/lib/videoPlayback";
 import Preloader from "@/components/Preloader";
+import WhatsAppFab from "@/components/WhatsAppFab";
 import BrandCasePage from "@/pages/BrandCasePage";
 import BrandingPage from "@/pages/BrandingPage";
 import HomePage from "@/pages/HomePage";
@@ -103,6 +105,7 @@ export default function App() {
   }, [path, hash]);
 
   useEffect(() => {
+    pauseAllVideos();
     document.title = resolveTitle(path);
   }, [path]);
 
@@ -147,6 +150,7 @@ export default function App() {
     <>
       {showPreloader && <Preloader onDone={finishPreloader} />}
       {view}
+      <WhatsAppFab />
     </>
   );
 }

@@ -4,7 +4,6 @@ import { services } from "@/data/services";
 import Button from "@/components/Button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import WhatsAppFab from "@/components/WhatsAppFab";
 
 const SEARCH_QUERIES = [
   "slow social media growth",
@@ -71,8 +70,7 @@ export default function HomePage() {
       <Header />
       <main id="main-content">
         <section className="home-hero">
-          <div className="planet" />
-          <div className="shooting-star" aria-hidden="true" />
+          <div className="home-hero-background" aria-hidden="true" />
           <div className="hero-grid">
             <div className="hero-left reveal">
               <div className="search-pill" aria-label="Live creative search example">
@@ -188,7 +186,6 @@ export default function HomePage() {
         </section>
       </main>
       <Footer />
-      <WhatsAppFab />
     </>
   );
 }
