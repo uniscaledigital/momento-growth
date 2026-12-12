@@ -1,19 +1,22 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import type { Brand } from "@/data/brands";
-import {
-  activateExclusiveVideo,
-  clearExclusiveVideo,
-  pauseAllVideos,
-} from "@/lib/videoPlayback";
+import { pauseAllVideos } from "@/lib/videoPlayback";
 import Header from "@/components/Header";
+import ReelCard from "@/components/ReelCard";
 import ShowcaseLogo from "@/components/ShowcaseLogo";
 import { ArrowLeftIcon, InstagramIcon } from "@/components/Icons";
 
 export default function BrandCasePage({ brand }: { brand: Brand }) {
-  const [failedReels, setFailedReels] = useState<Record<string, boolean>>({});
-
   useEffect(() => {
+    const pauseWhenHidden = () => {
+      if (document.hidden) pauseAllVideos();
+    };
+
+    document.addEventListener("visibilitychange", pauseWhenHidden);
+    window.addEventListener("pagehide", pauseAllVideos);
     return () => {
+      document.removeEventListener("visibilitychange", pauseWhenHidden);
+      window.removeEventListener("pagehide", pauseAllVideos);
       pauseAllVideos();
     };
   }, [brand.slug]);
@@ -63,32 +66,9 @@ export default function BrandCasePage({ brand }: { brand: Brand }) {
 
           <section className="ig-reels-section" aria-label={`${brand.name} Reels gallery`}>
             <div className="ig-reels-grid">
-              {brand.reels.map((reel, idx) =>
-                reel.video && !failedReels[reel.id] ? (
-                  <div className="ig-reel-card" key={reel.id}>
-                    <video
-                      className="ig-reel-video"
-                      src={reel.thumbnail ? reel.video : `${reel.video}#t=0.001`}
-                      poster={reel.thumbnail}
-                      controls
-                      playsInline
-                      preload="metadata"
-                      aria-label={`${brand.name} Reel ${idx + 1}`}
-                      onPlay={(event) => activateExclusiveVideo(event.currentTarget)}
-                      onPause={(event) => clearExclusiveVideo(event.currentTarget)}
-                      onEnded={(event) => clearExclusiveVideo(event.currentTarget)}
-                      onError={() => setFailedReels((previous) => ({ ...previous, [reel.id]: true }))}
-                    />
-                  </div>
-                ) : (
-                  <div className="ig-reel-card ig-reel-card--pending" key={reel.id}>
-                    <b>Reel unavailable here</b>
-                    <a href={reel.instagramReelUrl} target="_blank" rel="noopener noreferrer">
-                      Watch Reel on Instagram
-                    </a>
-                  </div>
-                ),
-              )}
+              {brand.reels.map((reel, idx) => (
+                <ReelCard key={reel.id} reel={reel} label={`${brand.name} Reel ${idx + 1}`} />
+              ))}
             </div>
           </section>
         </div>
