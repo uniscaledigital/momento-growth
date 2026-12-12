@@ -51,7 +51,7 @@ export const brands: Brand[] = [
   {
     slug: "netha-vastra",
     name: "Netha Vastra",
-    category: "Handloom & Apparel",
+    category: "Powerloom Manufacturer",
     logo: "/assets/brand/netha-vastra.png",
     thumb: "/assets/brand/netha-vastra.png",
     isLogo: true,
@@ -170,7 +170,7 @@ export const brands: Brand[] = [
   {
     slug: "aqua-me",
     name: "Aqua Me",
-    category: "Packaged Drinking Water & Beverages",
+    category: "Water Treatment Industry",
     logo: "/assets/brand/aqua-me-clean.png",
     thumb: "/assets/brand/aqua-me-clean.png",
     isLogo: true,
