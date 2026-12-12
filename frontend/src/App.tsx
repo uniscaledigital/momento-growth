@@ -87,7 +87,7 @@ export default function App() {
 
   useEffect(() => {
     if (!hash) {
-      window.scrollTo({ top: 0, behavior: "auto" });
+      window.scrollTo({ top: 0, behavior: path === "branding" ? "instant" : "auto" });
       return;
     }
 

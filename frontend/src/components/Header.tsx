@@ -96,11 +96,14 @@ export default function Header({
   const followMobileLink = (event: MouseEvent<HTMLAnchorElement>) => {
     closeMenu();
     const { href, hash } = event.currentTarget;
-    if (!hash || href !== window.location.href || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (href !== window.location.href || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
-    // Revisit the anchor even when the address did not change.
+    // Revisit the destination even when the address did not change.
     event.preventDefault();
-    window.requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
+    window.requestAnimationFrame(() => {
+      if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+      else window.scrollTo({ top: 0, behavior: "instant" });
+    });
   };
   const activeService = services[activeIndex] ?? services[0];
   const useLightNav = theme === "light" && !open;
@@ -161,7 +164,7 @@ export default function Header({
         <nav className="mobile-menu-links" aria-label="Mobile navigation">
           <a href="/#services" onClick={followMobileLink}>Services</a>
           <a href="/#process" onClick={followMobileLink}>Framework</a>
-          <a href="/branding#work" onClick={followMobileLink}>Brand &amp; Work</a>
+          <a href="/branding" onClick={followMobileLink}>Brand &amp; Work</a>
           <a href={contactHref} onClick={followMobileLink}>Contact</a>
         </nav>
         <div className="menu-shell">

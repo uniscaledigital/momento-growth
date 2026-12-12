@@ -52,6 +52,7 @@ function clamp01(value: number): number {
 
 export default function BrandingPage() {
   const doorStageRef = useRef<HTMLDivElement>(null);
+  const doorStickyRef = useRef<HTMLDivElement>(null);
   const [doorProgress, setDoorProgress] = useState(0);
   const [openFaq, setOpenFaq] = useState<number>(0);
 
@@ -67,9 +68,10 @@ export default function BrandingPage() {
     const updateProgress = () => {
       rafId = 0;
       const doorEl = doorStageRef.current;
-      if (doorEl) {
+      const stickyEl = doorStickyRef.current;
+      if (doorEl && stickyEl) {
         const rect = doorEl.getBoundingClientRect();
-        const scrollable = Math.max(1, doorEl.offsetHeight - window.innerHeight);
+        const scrollable = Math.max(1, doorEl.offsetHeight - stickyEl.offsetHeight);
         setDoorProgress(clamp01(-rect.top / scrollable));
       }
     };
@@ -93,9 +95,11 @@ export default function BrandingPage() {
 
   const openDoorsSmoothly = () => {
     const el = doorStageRef.current;
-    if (!el) return;
-    const targetY = el.offsetTop + Math.max(0, el.offsetHeight - window.innerHeight);
-    window.scrollTo({ top: targetY, behavior: "smooth" });
+    const stickyEl = doorStickyRef.current;
+    if (!el || !stickyEl) return;
+    const targetY = window.scrollY + el.getBoundingClientRect().top + Math.max(0, el.offsetHeight - stickyEl.offsetHeight);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: targetY, behavior: reduced ? "instant" : "smooth" });
   };
 
   const doorsOpen = doorProgress > 0.35;
@@ -105,7 +109,7 @@ export default function BrandingPage() {
       <Header ctaLabel="Book a consultation" theme={doorProgress > 0.7 ? "light" : "dark"} />
       <main id="main-content" className="branding-page">
         <section className="door-stage" ref={doorStageRef}>
-          <div className="door-sticky">
+          <div className="door-sticky" ref={doorStickyRef}>
             <div
               className="door-reveal"
               style={{
