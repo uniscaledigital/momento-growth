@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { BRAND } from "@/data/brandConfig";
 import { services } from "@/data/services";
 import Arrow from "./Arrow";
@@ -76,14 +76,32 @@ export default function Header({
     };
     window.addEventListener("keydown", onKeyDown);
 
+    const mobileViewport = window.matchMedia("(max-width: 960px)");
+    const preventBackgroundTouchScroll = (event: TouchEvent) => {
+      if (!mobileViewport.matches || !event.cancelable || !el) return;
+      const insideDrawer = event.target instanceof Node && el.contains(event.target);
+      if (!insideDrawer || el.scrollHeight <= el.clientHeight) event.preventDefault();
+    };
+    document.addEventListener("touchmove", preventBackgroundTouchScroll, { passive: false });
+
     return () => {
       document.documentElement.classList.remove("menu-open");
       document.body.classList.remove("menu-open");
       window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("touchmove", preventBackgroundTouchScroll);
     };
   }, [open]);
 
   const closeMenu = () => setOpen(false);
+  const followMobileLink = (event: MouseEvent<HTMLAnchorElement>) => {
+    closeMenu();
+    const { href, hash } = event.currentTarget;
+    if (!hash || href !== window.location.href || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    // Revisit the anchor even when the address did not change.
+    event.preventDefault();
+    window.requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
+  };
   const activeService = services[activeIndex] ?? services[0];
   const useLightNav = theme === "light" && !open;
 
@@ -140,6 +158,12 @@ export default function Header({
         className={`menu ${open ? "menu--open" : ""}`}
         aria-hidden={!open}
       >
+        <nav className="mobile-menu-links" aria-label="Mobile navigation">
+          <a href="/#services" onClick={followMobileLink}>Services</a>
+          <a href="/#process" onClick={followMobileLink}>Framework</a>
+          <a href="/branding#work" onClick={followMobileLink}>Brand &amp; Work</a>
+          <a href={contactHref} onClick={followMobileLink}>Contact</a>
+        </nav>
         <div className="menu-shell">
           <div className="menu-col-services">
             <p className="eyebrow">Our services</p>
@@ -206,7 +230,7 @@ export default function Header({
 
           <div className="menu-col-preview">
             <div className="menu-preview-card">
-              <img src={activeService.card} alt={activeService.name} decoding="async" />
+              <img src={activeService.card} alt={activeService.name} loading="lazy" decoding="async" />
               <div className="menu-preview-shade" />
               <div className="menu-preview-body" key={activeService.path}>
                 <span className="eyebrow">{activeService.previewKicker}</span>

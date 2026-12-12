@@ -1,9 +1,9 @@
 import { BRAND } from "@/data/brandConfig";
 import { InstagramIcon, PhoneIcon, WhatsAppIcon } from "./Icons";
 
-export default function WhatsAppFab() {
+export default function WhatsAppFab({ placement = "site" }: { placement?: "site" | "hero" | "desktop" }) {
   return (
-    <div className="fab-stack" role="group" aria-label="Quick contact actions">
+    <div className={`fab-stack fab-stack--${placement}`} role="group" aria-label="Quick contact actions">
       <a
         className="fab-button"
         href={BRAND.instagramUrl}

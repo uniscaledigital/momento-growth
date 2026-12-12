@@ -119,6 +119,7 @@ export default function BrandingPage() {
                     <img
                       src={logo.src}
                       alt={`${logo.name} logo`}
+                      loading="lazy"
                       decoding="async"
                       onError={fallbackToJpg}
                     />

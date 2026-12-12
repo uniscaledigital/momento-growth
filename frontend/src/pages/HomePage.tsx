@@ -4,6 +4,7 @@ import { services } from "@/data/services";
 import Button from "@/components/Button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import WhatsAppFab from "@/components/WhatsAppFab";
 
 const SEARCH_QUERIES = [
   "slow social media growth",
@@ -93,12 +94,13 @@ export default function HomePage() {
               <p>
                 {BRAND.tagline} {BRAND.positioning}
               </p>
-              <div>
+              <div className="hero-actions">
                 <Button variant="light">Book a consultation</Button>
                 <Button href="/branding" variant="outline">
                   Explore brand &amp; work
                 </Button>
               </div>
+              <WhatsAppFab placement="hero" />
             </div>
           </div>
 

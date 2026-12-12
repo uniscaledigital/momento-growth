@@ -150,7 +150,7 @@ export default function App() {
     <>
       {showPreloader && <Preloader onDone={finishPreloader} />}
       {view}
-      <WhatsAppFab />
+      <WhatsAppFab placement={path === "" ? "desktop" : "site"} />
     </>
   );
 }
